@@ -1,0 +1,29 @@
+<mujoco model="jackal_basic">
+  <compiler angle="radian"/>
+
+  <worldbody>
+    <geom size="0.21 0.155 0.092" pos="0 0 0.092" type="box"/>
+    <geom size="0.0237 0.0785 0.018" pos="0.229 0 0.2165" type="box"/>
+    <geom size="0.0525 0.05 0.05" pos="0.12 0 0.283" type="box"/>
+    <body name="front_left_wheel_link" pos="0.131 0.187795 0.0345" quat="0.707107 0 0 0.707107">
+      <inertial pos="0 0 0" mass="0.477" diaginertia="0.001 0.001 0.001"/>
+      <joint name="front_left_wheel" axis="1 0 0"/>
+      <geom size="0.098 0.02" quat="0.5 0.5 -0.5 -0.5" type="cylinder"/>
+    </body>
+    <body name="front_right_wheel_link" pos="0.131 -0.187795 0.0345" quat="0.707107 0 0 0.707107">
+      <inertial pos="0 0 0" mass="0.477" diaginertia="0.001 0.001 0.001"/>
+      <joint name="front_right_wheel" axis="1 0 0"/>
+      <geom size="0.098 0.02" quat="0.5 0.5 -0.5 -0.5" type="cylinder"/>
+    </body>
+    <body name="rear_left_wheel_link" pos="-0.131 0.187795 0.0345" quat="0.707107 0 0 0.707107">
+      <inertial pos="0 0 0" mass="0.477" diaginertia="0.001 0.001 0.001"/>
+      <joint name="rear_left_wheel" axis="1 0 0"/>
+      <geom size="0.098 0.02" quat="0.5 0.5 -0.5 -0.5" type="cylinder"/>
+    </body>
+    <body name="rear_right_wheel_link" pos="-0.131 -0.187795 0.0345" quat="0.707107 0 0 0.707107">
+      <inertial pos="0 0 0" mass="0.477" diaginertia="0.001 0.001 0.001"/>
+      <joint name="rear_right_wheel" axis="1 0 0"/>
+      <geom size="0.098 0.02" quat="0.5 0.5 -0.5 -0.5" type="cylinder"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,83 @@
+{
+    "version": "1.0",
+    "file_records": [
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/Clearpath/RidgebackFranka/ridgeback_franka.usd",
+            "source_hash": "c877a8f0ac2280f3bef70f67dcbfa37d8ec06041",
+            "target_url": "./ridgeback_franka.usd",
+            "target_hash": "b3b7bda1809a43d4260216935053ca6c7fbc1ced"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/Clearpath/RidgebackFranka/Props/panda_hand.usd",
+            "source_hash": "fe568b4dbffe2be569d0aad652ed74e5d05174c9",
+            "target_url": "./Props/panda_hand.usd",
+            "target_hash": "431ee642ecd39aaed943f3a6262e5074d2c056de"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/Clearpath/RidgebackFranka/Props/panda_leftfinger.usd",
+            "source_hash": "5694197f7fcdf1b6c09fa3cf3d063bfee14bdb58",
+            "target_url": "./Props/panda_leftfinger.usd",
+            "target_hash": "c5ce2bcc551a924a97c837ad5bfcb9492c925d88"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/Clearpath/RidgebackFranka/Props/panda_link0.usd",
+            "source_hash": "16c8da96539de5b2538db7ed17f43f7232a71c3b",
+            "target_url": "./Props/panda_link0.usd",
+            "target_hash": "4ebadb33f06cd291da5c48ca34349bced115944b"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/Clearpath/RidgebackFranka/Props/panda_link1.usd",
+            "source_hash": "4326b29d6f19f7ccdcbfb4e71c6786833a73e020",
+            "target_url": "./Props/panda_link1.usd",
+            "target_hash": "ed00c96d2cfed98847dc8d8a3b21d8522b8e8e9e"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/Clearpath/RidgebackFranka/Props/panda_link2.usd",
+            "source_hash": "bf9ca513f01628f215eb9f21f586025fd18c4b55",
+            "target_url": "./Props/panda_link2.usd",
+            "target_hash": "6a5576402c86b839fcfd9313171c4e1f96acc96f"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/Clearpath/RidgebackFranka/Props/panda_link3.usd",
+            "source_hash": "910a278dac1f17a2989a8656c3d82848fba69011",
+            "target_url": "./Props/panda_link3.usd",
+            "target_hash": "753e9a55bbe2839c2642de0935925b1f4823871a"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/Clearpath/RidgebackFranka/Props/panda_link4.usd",
+            "source_hash": "becf41f303bd13b7d950c28a9f1318fa3afd46db",
+            "target_url": "./Props/panda_link4.usd",
+            "target_hash": "d3998803b1b041e0a68c414abc22ab845c31de87"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/Clearpath/RidgebackFranka/Props/panda_link5.usd",
+            "source_hash": "194bc0df4b1fb442269a6c2155fcc94121df8c93",
+            "target_url": "./Props/panda_link5.usd",
+            "target_hash": "0e4b8e823a56b3188de02a8d1447e21ba956fd78"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/Clearpath/RidgebackFranka/Props/panda_link6.usd",
+            "source_hash": "d62443bff653726e71be9a87877049ceeaaa92f0",
+            "target_url": "./Props/panda_link6.usd",
+            "target_hash": "c2e6ae613e1ba38e174e4c8bd26ef7ae7105c940"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/Clearpath/RidgebackFranka/Props/panda_link7.usd",
+            "source_hash": "813f9f37eeadc6effa9a285451a1829a2b79fd34",
+            "target_url": "./Props/panda_link7.usd",
+            "target_hash": "2417111b93b6f25a12347eab25acacacb3fa215a"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/Clearpath/RidgebackFranka/Props/panda_rightfinger.usd",
+            "source_hash": "5fc437807f994c69963e9292e3a9402d4a7accb0",
+            "target_url": "./Props/panda_rightfinger.usd",
+            "target_hash": "4a965979be52d844aacfe733bea55f42bf99123b"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/Clearpath/RidgebackFranka/Materials/Materials.usd",
+            "source_hash": "247def2d117466677b3e53dfda50109fc4aeda47",
+            "target_url": "./Materials/Materials.usd",
+            "target_hash": "89058b9f079de977ddddebf119115b74075d6058"
+        }
+    ]
+}

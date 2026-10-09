@@ -1,0 +1,113 @@
+{
+    "version": "1.0",
+    "file_records": [
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/ANYbotics/anymal_c.usd",
+            "source_hash": "33bedacf321faa8e5d7d18e726e65fbf70055720",
+            "target_url": "./anymal_c.usd",
+            "target_hash": "0c4485d9c0233b4ca56d8f883610123641a6a59c"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/ANYbotics/materials/base.jpg",
+            "source_hash": "9063159f260eb2ddd709cbbc11949088f03966c9",
+            "target_url": "./materials/base.jpg",
+            "target_hash": "3d77398c1604e1373dfe258b135f0dd6f8c90760"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/ANYbotics/materials/battery.jpg",
+            "source_hash": "73d6fa948664cbeed1dd079c856c03854fec3dfe",
+            "target_url": "./materials/battery.jpg",
+            "target_hash": "6cc2a0146f0eab7d8957e796406236e540549990"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/ANYbotics/materials/bottom_shell.jpg",
+            "source_hash": "eeef43727cd57b120ca53724256f9d553e7e843a",
+            "target_url": "./materials/bottom_shell.jpg",
+            "target_hash": "84abfd19072a8a9e06e0e2b810517680979dae41"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/ANYbotics/materials/depth_camera.jpg",
+            "source_hash": "c75c68fa84beabd9dcafe51e13c48a9b6c783176",
+            "target_url": "./materials/depth_camera.jpg",
+            "target_hash": "2f6af62cb5d2d8cfae7829a0e1e11f401ef3aab1"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/ANYbotics/materials/drive.jpg",
+            "source_hash": "ed88d2219694300775efa819d49071134aca47f4",
+            "target_url": "./materials/drive.jpg",
+            "target_hash": "854d77e7ddd0efe0d9272e66c1c1d6f605399e1b"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/ANYbotics/materials/face.jpg",
+            "source_hash": "fa6b5d364ab2d810088ee95416510a59b8088fe7",
+            "target_url": "./materials/face.jpg",
+            "target_hash": "2e0d7a1686821dc63f6e29e743201b20b8375df3"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/ANYbotics/materials/foot.jpg",
+            "source_hash": "2d1468db74332ade374930a47c40a0fcd99b5ffc",
+            "target_url": "./materials/foot.jpg",
+            "target_hash": "f626ef6be24460445ce9c2e33fffebf0cc121b69"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/ANYbotics/materials/handle.jpg",
+            "source_hash": "f21945f073a508d033b2906b2bb302dff5484b05",
+            "target_url": "./materials/handle.jpg",
+            "target_hash": "90af653d2065cf6a6aaf5d47856b4f49072dd3ca"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/ANYbotics/materials/hatch.jpg",
+            "source_hash": "e36f6af42346cf62cdb43b95e1c75e3b7e6af2a1",
+            "target_url": "./materials/hatch.jpg",
+            "target_hash": "b8992ef9261b2631ef6033d9cfa3471c9c7d2717"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/ANYbotics/materials/hip.jpg",
+            "source_hash": "b1fba807aaa4d3057945bee0ec8530368eee993f",
+            "target_url": "./materials/hip.jpg",
+            "target_hash": "5dee2f4d7bb7c393ed415b8238fda48a4b970193"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/ANYbotics/materials/lidar.jpg",
+            "source_hash": "41ad3662f0e55bec4e69933a75b8f37e69c965ee",
+            "target_url": "./materials/lidar.jpg",
+            "target_hash": "a125838eb1ccc07d64d012031f8c77d9c7a80cce"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/ANYbotics/materials/lidar_cage.jpg",
+            "source_hash": "3c75ebf7d78c08a73f686f6ca2b87a25c874112b",
+            "target_url": "./materials/lidar_cage.jpg",
+            "target_hash": "7bdd92bd2b90d1f3f64b69a609e505e7910d4a76"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/ANYbotics/materials/remote.jpg",
+            "source_hash": "99c0f719dc4d41e05cac44d2a5dc20791dc5ee96",
+            "target_url": "./materials/remote.jpg",
+            "target_hash": "2e10427a18b8bbb02753b91822ffe36972662c5e"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/ANYbotics/materials/shank.jpg",
+            "source_hash": "73ad337d8626536cd099da2068b15967fdaee714",
+            "target_url": "./materials/shank.jpg",
+            "target_hash": "fad91c21b6fef862bc0fbc74067d401e5336fb73"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/ANYbotics/materials/thigh.jpg",
+            "source_hash": "891af595e481c37133902d91200ca4e054279647",
+            "target_url": "./materials/thigh.jpg",
+            "target_hash": "7d1af8b7c0fc7aa7d6e0c6ea69f6fa04e262ce05"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/ANYbotics/materials/top_shell.jpg",
+            "source_hash": "00877b531a875d1e28f91506a263122b95892cc3",
+            "target_url": "./materials/top_shell.jpg",
+            "target_hash": "17d338893b4b61ee1f9e7d445b96b5a54fb0476c"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/ANYbotics/materials/wide_angle_camera.jpg",
+            "source_hash": "a187d1d3d25b4342cb7ab66a230fd471bef45c39",
+            "target_url": "./materials/wide_angle_camera.jpg",
+            "target_hash": "97b345aada672a49b7e60f72b00996fb55cdb0bb"
+        }
+    ]
+}

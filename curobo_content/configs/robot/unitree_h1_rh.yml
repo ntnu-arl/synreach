@@ -1,0 +1,252 @@
+robot_cfg:
+  kinematics:
+    usd_path: "${CUROBO_CONTENT}/assets/robot/h1_virtual_hands/h1_virtual_hands.usd"
+    usd_robot_root: "/h1"
+    isaac_usd_path: "/Isaac/Robots/Unitree/H1/h1.usd"
+    usd_flip_joints: {}
+    usd_flip_joint_limits: []
+
+    urdf_path: "${CUROBO_CONTENT}/assets/robot/h1_description/urdf/h1_virtual_hands.urdf"
+    asset_root_path: "robot/h1_description" # TODO: Needs path to URDF meshes
+
+    base_link: "pelvis" # VERIFY: Replaced "FILL_THIS" based on typical H1 structure
+    ee_link: "right_virtual_hand_link" # VERIFY: Replaced "FILL_THIS" assuming right leg task
+
+    link_names: null
+    extra_links: null
+
+    # Converted from cspace_to_urdf_rules
+    lock_joints: 
+      right_hip_yaw: 0.0
+      left_hip_yaw: 0.0
+      torso: 0.0
+      right_hip_roll: 0.0
+      left_hip_roll: 0.0
+      left_shoulder_pitch: 0.0
+      right_hip_pitch: 0.0
+      left_hip_pitch: 0.0
+      left_shoulder_roll: 0.0
+      right_knee: 0.0
+      left_knee: 0.0
+      left_shoulder_yaw: 0.0
+      right_ankle: 0.0
+      left_ankle: 0.0
+      left_elbow: 0.0
+
+    collision_link_names: [
+      "pelvis", "left_hip_roll_link", "right_hip_roll_link", "left_hip_pitch_link", 
+      "right_hip_pitch_link", "left_knee_link", "right_knee_link", "left_ankle_link", 
+      "right_ankle_link", "left_shoulder_pitch_link", "left_shoulder_roll_link", 
+      "left_shoulder_yaw_link", "left_elbow_link", "right_shoulder_pitch_link", 
+      "right_shoulder_roll_link", "right_shoulder_yaw_link", "right_elbow_link", "torso_link"
+    ]
+
+    # Converted from list to dict (removed dashes)
+    collision_spheres:
+      pelvis:
+        - "center": [0.0, 0.0, -0.05]
+          "radius": 0.09165
+        - "center": [0.0, 0.085, -0.05]
+          "radius": 0.08623
+        - "center": [0.0, -0.085, -0.05]
+          "radius": 0.08284
+      left_hip_roll_link:
+        - "center": [0.0, -0.01, 0.0]
+          "radius": 0.06632
+      right_hip_roll_link:
+        - "center": [0.0, 0.01, 0.0]
+          "radius": 0.0663
+      left_hip_pitch_link:
+        - "center": [0.027, 0.0, -0.3]
+          "radius": 0.06
+        - "center": [0.027, 0.0, -0.2]
+          "radius": 0.06
+        - "center": [0.02, 0.0, -0.1]
+          "radius": 0.065
+        - "center": [0.005, -0.023, 0.0]
+          "radius": 0.08
+        - "center": [0.027, 0.0, -0.39]
+          "radius": 0.06
+      right_hip_pitch_link:
+        - "center": [0.027, 0.0, -0.3]
+          "radius": 0.06
+        - "center": [0.027, 0.0, -0.2]
+          "radius": 0.06
+        - "center": [0.02, 0.0, -0.1]
+          "radius": 0.065
+        - "center": [0.005, 0.023, 0.0]
+          "radius": 0.08
+        - "center": [0.027, 0.0, -0.39]
+          "radius": 0.06
+      left_knee_link:
+        - "center": [0.0, 0.0, 0.0]
+          "radius": 0.065
+        - "center": [0.018, 0.0, -0.37]
+          "radius": 0.055
+        - "center": [0.03, 0.0, -0.17]
+          "radius": 0.045
+        - "center": [0.022, 0.0, -0.299]
+          "radius": 0.05144
+        - "center": [0.026, 0.0, -0.232]
+          "radius": 0.04811
+        - "center": [0.0, -0.006, -0.1]
+          "radius": 0.07
+      right_knee_link:
+        - "center": [0.0, 0.0, 0.0]
+          "radius": 0.065
+        - "center": [0.018, 0.0, -0.37]
+          "radius": 0.055
+        - "center": [0.03, 0.0, -0.17]
+          "radius": 0.045
+        - "center": [0.022, 0.0, -0.299]
+          "radius": 0.05144
+        - "center": [0.026, 0.0, -0.232]
+          "radius": 0.04811
+        - "center": [0.0, 0.006, -0.1]
+          "radius": 0.07
+      left_ankle_link:
+        - "center": [-0.01, 0.0, -0.02]
+          "radius": 0.065
+        - "center": [0.15, 0.0, -0.05]
+          "radius": 0.05
+        - "center": [0.075, 0.0, -0.036]
+          "radius": 0.05701
+      right_ankle_link:
+        - "center": [-0.01, 0.0, -0.02]
+          "radius": 0.065
+        - "center": [0.15, 0.0, -0.05]
+          "radius": 0.05
+        - "center": [0.075, 0.0, -0.036]
+          "radius": 0.05701
+      left_shoulder_pitch_link:
+        - "center": [0.0, 0.0, 0.0]
+          "radius": 0.03
+        - "center": [0.0, 0.06, -0.015]
+          "radius": 0.06
+      left_shoulder_roll_link:
+        - "center": [0.0, 0.0, -0.05]
+          "radius": 0.055
+        - "center": [0.0, 0.0, -0.1]
+          "radius": 0.055
+      left_shoulder_yaw_link:
+        - "center": [0.0, 0.0, -0.03]
+          "radius": 0.045
+        - "center": [0.0, 0.0, -0.1]
+          "radius": 0.045
+        - "center": [0.015, 0.0, -0.185]
+          "radius": 0.06
+      left_elbow_link:
+        - "center": [0.0, 0.0, -0.005]
+          "radius": 0.05
+        - "center": [0.28, 0.0, -0.015]
+          "radius": 0.04
+        - "center": [0.061, 0.0, -0.011]
+          "radius": 0.04782
+        - "center": [0.12, 0.0, -0.012]
+          "radius": 0.04573
+        - "center": [0.175, 0.0, -0.013]
+          "radius": 0.04373
+        - "center": [0.229, 0.0, -0.014]
+          "radius": 0.04183
+      right_shoulder_pitch_link:
+        - "center": [0.0, 0.0, 0.0]
+          "radius": 0.03
+        - "center": [0.0, -0.06, -0.015]
+          "radius": 0.06
+      right_shoulder_roll_link:
+        - "center": [0.0, 0.0, -0.05]
+          "radius": 0.055
+        - "center": [0.0, 0.0, -0.1]
+          "radius": 0.055
+      right_shoulder_yaw_link:
+        - "center": [0.0, 0.0, -0.03]
+          "radius": 0.045
+        - "center": [0.0, 0.0, -0.1]
+          "radius": 0.045
+        - "center": [0.015, 0.0, -0.185]
+          "radius": 0.06
+      right_elbow_link:
+        - "center": [0.0, 0.0, -0.005]
+          "radius": 0.05
+        - "center": [0.28, 0.0, -0.015]
+          "radius": 0.04
+        - "center": [0.061, 0.0, -0.011]
+          "radius": 0.04782
+        - "center": [0.12, 0.0, -0.012]
+          "radius": 0.04573
+        - "center": [0.175, 0.0, -0.013]
+          "radius": 0.04373
+        - "center": [0.229, 0.0, -0.014]
+          "radius": 0.04183
+      torso_link:
+        - "center": [0.0, -0.05, 0.05]
+          "radius": 0.1
+        - "center": [0.0, -0.05, 0.41]
+          "radius": 0.1
+        - "center": [0.0, -0.05, 0.17]
+          "radius": 0.1
+        - "center": [0.0, -0.05, 0.29]
+          "radius": 0.1
+        - "center": [0.0, 0.05, 0.05]
+          "radius": 0.1
+        - "center": [0.0, 0.05, 0.41]
+          "radius": 0.1
+        - "center": [0.0, 0.05, 0.17]
+          "radius": 0.1
+        - "center": [0.0, 0.05, 0.29]
+          "radius": 0.1
+        - "center": [0.03, 0.0, 0.65]
+          "radius": 0.12
+        - "center": [0.0, 0.0, 0.5]
+          "radius": 0.08
+
+    collision_sphere_buffer: 0.005
+    extra_collision_spheres: {}
+    self_collision_ignore:
+      # Core Body
+      torso_link: [pelvis, left_shoulder_pitch_link, right_shoulder_pitch_link]
+      pelvis: [torso_link, left_hip_yaw_link, right_hip_yaw_link]
+
+      # Left Leg Chain
+      left_hip_yaw_link: [pelvis, left_hip_roll_link]
+      left_hip_roll_link: [left_hip_yaw_link, left_hip_pitch_link]
+      left_hip_pitch_link: [left_hip_roll_link, left_knee_link]
+      left_knee_link: [left_hip_pitch_link, left_ankle_link]
+      left_ankle_link: [left_knee_link]
+
+      # Right Leg Chain
+      right_hip_yaw_link: [pelvis, right_hip_roll_link]
+      right_hip_roll_link: [right_hip_yaw_link, right_hip_pitch_link]
+      right_hip_pitch_link: [right_hip_roll_link, right_knee_link]
+      right_knee_link: [right_hip_pitch_link, right_ankle_link]
+      right_ankle_link: [right_knee_link]
+
+      # Left Arm Chain
+      left_shoulder_pitch_link: [torso_link, left_shoulder_roll_link]
+      left_shoulder_roll_link: [left_shoulder_pitch_link, left_shoulder_yaw_link]
+      left_shoulder_yaw_link: [left_shoulder_roll_link, left_elbow_link]
+      left_elbow_link: [left_shoulder_yaw_link]
+
+      # Right Arm Chain
+      right_shoulder_pitch_link: [torso_link, right_shoulder_roll_link]
+      right_shoulder_roll_link: [right_shoulder_pitch_link, right_shoulder_yaw_link]
+      right_shoulder_yaw_link: [right_shoulder_roll_link, right_elbow_link]
+      right_elbow_link: [right_shoulder_yaw_link]
+    self_collision_buffer: {}
+
+    use_global_cumul: True
+    mesh_link_names: null
+
+    cspace:
+      joint_names: [
+        "torso",
+        "right_shoulder_pitch", 
+        "right_shoulder_roll", 
+        "right_shoulder_yaw", 
+        "right_elbow"
+      ]
+      retract_config: [-0.0, -0.0, -0.0, -0.0, 0.0]
+      null_space_weight: [1.0, 1.0, 1.0, 1.0, 1.0]
+      cspace_distance_weight: [1.0, 1.0, 1.0, 1.0, 1.0]
+      max_acceleration: 5.0 # Adopted from acceleration_limits list
+      max_jerk: 1000.0 # Adopted from jerk_limits list

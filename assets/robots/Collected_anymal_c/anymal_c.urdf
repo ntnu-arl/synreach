@@ -1,0 +1,1271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot name="anymal_c">
+  <joint name="LF_HIP_LF_hip_fixed" type="fixed">
+    <origin xyz="0. 0. 0." rpy="-2.6179938 0. 0. "/>
+    <parent link="LF_HIP"/>
+    <child link="LF_hip_fixed"/>
+  </joint>
+  <joint name="LF_THIGH_LF_thigh_fixed" type="fixed">
+    <origin xyz="0. 0. 0." rpy="0. 0. -1.5707964"/>
+    <parent link="LF_THIGH"/>
+    <child link="LF_thigh_fixed"/>
+  </joint>
+  <joint name="LF_hip_fixed_LF_HFE" type="fixed">
+    <origin xyz="0.0599 0.08381 0. " rpy="0. 0. 1.5707964"/>
+    <parent link="LF_hip_fixed"/>
+    <child link="anymal_LF_HFE"/>
+  </joint>
+  <joint name="LF_shank_LF_shank_fixed" type="fixed">
+    <origin xyz="0. 0. 0." rpy="0. 0. -1.5707964"/>
+    <parent link="LF_SHANK"/>
+    <child link="LF_shank_fixed"/>
+  </joint>
+  <joint name="LF_shank_fixed_LF_FOOT" type="fixed">
+    <origin xyz="0.08795 0.01305 -0.33797" rpy="0. 0. -0.0000002"/>
+    <parent link="LF_shank_fixed"/>
+    <child link="LF_FOOT"/>
+  </joint>
+  <joint name="LF_thigh_fixed_LF_KFE" type="fixed">
+    <origin xyz="0. 0.1003 -0.285 " rpy="0. 0. 1.5707963"/>
+    <parent link="LF_thigh_fixed"/>
+    <child link="anymal_LF_KFE"/>
+  </joint>
+  <joint name="LH_HIP_LH_hip_fixed" type="fixed">
+    <origin xyz="0. 0. 0." rpy="0.5235988 -0.0000001 0.0000001"/>
+    <parent link="LH_HIP"/>
+    <child link="LH_hip_fixed"/>
+  </joint>
+  <joint name="LH_THIGH_LH_thigh_fixed" type="fixed">
+    <origin xyz="0. 0. 0." rpy="0. 0. -1.5707964"/>
+    <parent link="LH_THIGH"/>
+    <child link="LH_thigh_fixed"/>
+  </joint>
+  <joint name="LH_hip_fixed_LH_HFE" type="fixed">
+    <origin xyz="-0.0599 0.08381 -0. " rpy="-0. 0. 1.5707964"/>
+    <parent link="LH_hip_fixed"/>
+    <child link="anymal_LH_HFE"/>
+  </joint>
+  <joint name="LH_shank_LH_shank_fixed" type="fixed">
+    <origin xyz="0. 0. 0." rpy="0. 0. -1.5707964"/>
+    <parent link="LH_SHANK"/>
+    <child link="LH_shank_fixed"/>
+  </joint>
+  <joint name="LH_shank_fixed_LH_FOOT" type="fixed">
+    <origin xyz="-0.08828 0.01305 -0.3378839" rpy="0. 0.0009765 -0.0000002"/>
+    <parent link="LH_shank_fixed"/>
+    <child link="LH_FOOT"/>
+  </joint>
+  <joint name="LH_thigh_fixed_LH_KFE" type="fixed">
+    <origin xyz="-0.0001968 0.1003 -0.2849999" rpy="0.0006905 0. 1.5707963"/>
+    <parent link="LH_thigh_fixed"/>
+    <child link="anymal_LH_KFE"/>
+  </joint>
+  <joint name="RF_HIP_RF_hip_fixed" type="fixed">
+    <origin xyz="0. 0. 0." rpy="2.6179938 0. 0. "/>
+    <parent link="RF_HIP"/>
+    <child link="RF_hip_fixed"/>
+  </joint>
+  <joint name="RF_THIGH_RF_thigh_fixed" type="fixed">
+    <origin xyz="0. 0. 0." rpy="3.1415925 0. 1.5707964"/>
+    <parent link="RF_THIGH"/>
+    <child link="RF_thigh_fixed"/>
+  </joint>
+  <joint name="RF_hip_fixed_RF_HFE" type="fixed">
+    <origin xyz="0.0599 -0.08381 0. " rpy="0. 0. -1.5707964"/>
+    <parent link="RF_hip_fixed"/>
+    <child link="anymal_RF_HFE"/>
+  </joint>
+  <joint name="RF_shank_RF_shank_fixed" type="fixed">
+    <origin xyz="0. 0. 0." rpy="3.1415925 0. 1.5707964"/>
+    <parent link="RF_SHANK"/>
+    <child link="RF_shank_fixed"/>
+  </joint>
+  <joint name="RF_shank_fixed_RF_FOOT" type="fixed">
+    <origin xyz="0.08795 -0.01305 -0.33797" rpy="0. 0. 0.0000002"/>
+    <parent link="RF_shank_fixed"/>
+    <child link="RF_FOOT"/>
+  </joint>
+  <joint name="RF_thigh_fixed_RF_KFE" type="fixed">
+    <origin xyz="0. -0.1003 -0.285 " rpy="0. 0. -1.5707963"/>
+    <parent link="RF_thigh_fixed"/>
+    <child link="anymal_RF_KFE"/>
+  </joint>
+  <joint name="RH_HIP_RH_hip_fixed" type="fixed">
+    <origin xyz="0. 0. 0." rpy="-0.5235988 -0.0000001 0.0000001"/>
+    <parent link="RH_HIP"/>
+    <child link="RH_hip_fixed"/>
+  </joint>
+  <joint name="RH_THIGH_RH_thigh_fixed" type="fixed">
+    <origin xyz="0. 0. 0." rpy="3.1415925 0. 1.5707964"/>
+    <parent link="RH_THIGH"/>
+    <child link="RH_thigh_fixed"/>
+  </joint>
+  <joint name="RH_hip_fixed_RH_HFE" type="fixed">
+    <origin xyz="-0.0599 -0.08381 0. " rpy="-0. 0. -1.5707964"/>
+    <parent link="RH_hip_fixed"/>
+    <child link="anymal_RH_HFE"/>
+  </joint>
+  <joint name="RH_shank_RH_shank_fixed" type="fixed">
+    <origin xyz="0. 0. 0." rpy="3.1415925 0. 1.5707964"/>
+    <parent link="RH_SHANK"/>
+    <child link="RH_shank_fixed"/>
+  </joint>
+  <joint name="RH_shank_fixed_RH_FOOT" type="fixed">
+    <origin xyz="-0.0876199 -0.01305 -0.3380557" rpy="0. -0.0009765 0.0000002"/>
+    <parent link="RH_shank_fixed"/>
+    <child link="RH_FOOT"/>
+  </joint>
+  <joint name="RH_thigh_fixed_RH_KFE" type="fixed">
+    <origin xyz="0.0001968 -0.1003 -0.2849999" rpy="0.0006905 0. -1.5707963"/>
+    <parent link="RH_thigh_fixed"/>
+    <child link="anymal_RH_KFE"/>
+  </joint>
+  <joint name="anymal_LF_HAA_LF_HAA" type="revolute">
+    <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+    <parent link="anymal_LF_HAA"/>
+    <child link="LF_HIP"/>
+    <axis xyz="1. 0. 0."/>
+    <limit lower="-0.72" upper="0.49" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="anymal_LF_HFE_LF_HFE" type="revolute">
+    <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+    <parent link="anymal_LF_HFE"/>
+    <child link="LF_THIGH"/>
+    <axis xyz="1. 0. 0."/>
+    <limit lower="-9.424778" upper="9.424778" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="anymal_LF_KFE_LF_KFE" type="revolute">
+    <origin xyz="-0. 0. 0.0000001" rpy="0. 0. 0.0000002"/>
+    <parent link="anymal_LF_KFE"/>
+    <child link="LF_SHANK"/>
+    <axis xyz="1. 0. 0."/>
+    <limit lower="-9.424778" upper="9.424778" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="anymal_LH_HAA_LH_HAA" type="revolute">
+    <origin xyz="0. 0. 0." rpy="-3.1415927 -0.0000001 -3.1415927"/>
+    <parent link="anymal_LH_HAA"/>
+    <child link="LH_HIP"/>
+    <axis xyz="1. 0. 0."/>
+    <limit lower="-0.72" upper="0.49" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="anymal_LH_HFE_LH_HFE" type="revolute">
+    <origin xyz="0. -0. 0." rpy="0. 0. 0."/>
+    <parent link="anymal_LH_HFE"/>
+    <child link="LH_THIGH"/>
+    <axis xyz="1. 0. 0."/>
+    <limit lower="-9.424778" upper="9.424778" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="anymal_LH_KFE_LH_KFE" type="revolute">
+    <origin xyz="-0. -0.0001968 0.0000001" rpy="-0.0006905 0. 0.0000002"/>
+    <parent link="anymal_LH_KFE"/>
+    <child link="LH_SHANK"/>
+    <axis xyz="1. 0. 0."/>
+    <limit lower="-9.424778" upper="9.424778" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="anymal_RF_HAA_RF_HAA" type="revolute">
+    <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+    <parent link="anymal_RF_HAA"/>
+    <child link="RF_HIP"/>
+    <axis xyz="1. 0. 0."/>
+    <limit lower="-0.49" upper="0.72" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="anymal_RF_HFE_RF_HFE" type="revolute">
+    <origin xyz="0. -0. 0." rpy="3.1415927 -0.0000001 3.1415925"/>
+    <parent link="anymal_RF_HFE"/>
+    <child link="RF_THIGH"/>
+    <axis xyz="1. 0. 0."/>
+    <limit lower="-9.424778" upper="9.424778" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="anymal_RF_KFE_RF_KFE" type="revolute">
+    <origin xyz="-0. 0. 0.0000001" rpy="3.1415927 -0.0000001 3.1415925"/>
+    <parent link="anymal_RF_KFE"/>
+    <child link="RF_SHANK"/>
+    <axis xyz="1. 0. 0."/>
+    <limit lower="-9.424778" upper="9.424778" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="anymal_RH_HAA_RH_HAA" type="revolute">
+    <origin xyz="0. 0. 0." rpy="3.1415927 -0.0000001 3.1415927"/>
+    <parent link="anymal_RH_HAA"/>
+    <child link="RH_HIP"/>
+    <axis xyz="1. 0. 0."/>
+    <limit lower="-0.49" upper="0.72" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="anymal_RH_HFE_RH_HFE" type="revolute">
+    <origin xyz="0. 0. -0." rpy="3.1415925 -0.0000001 3.1415925"/>
+    <parent link="anymal_RH_HFE"/>
+    <child link="RH_THIGH"/>
+    <axis xyz="1. 0. 0."/>
+    <limit lower="-9.424778" upper="9.424778" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="anymal_RH_KFE_RH_KFE" type="revolute">
+    <origin xyz="-0. -0.0001968 0.0000001" rpy="-3.1409023 -0.0000001 3.1415925"/>
+    <parent link="anymal_RH_KFE"/>
+    <child link="RH_SHANK"/>
+    <axis xyz="1. 0. 0."/>
+    <limit lower="-9.424778" upper="9.424778" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="base_LF_HAA" type="fixed">
+    <origin xyz="0.2999 0.104 0. " rpy="2.6179938 0. 0. "/>
+    <parent link="anymal"/>
+    <child link="anymal_LF_HAA"/>
+  </joint>
+  <joint name="base_LH_HAA" type="fixed">
+    <origin xyz="-0.2999 0.104 0. " rpy="-2.6179938 0. 3.1415925"/>
+    <parent link="anymal"/>
+    <child link="anymal_LH_HAA"/>
+  </joint>
+  <joint name="base_RF_HAA" type="fixed">
+    <origin xyz="0.2999 -0.104 0. " rpy="-2.6179938 0. 0. "/>
+    <parent link="anymal"/>
+    <child link="anymal_RF_HAA"/>
+  </joint>
+  <joint name="base_RH_HAA" type="fixed">
+    <origin xyz="-0.2999 -0.104 0. " rpy="2.6179938 0. 3.1415925"/>
+    <parent link="anymal"/>
+    <child link="anymal_RH_HAA"/>
+  </joint>
+  <joint name="base_battery" type="fixed">
+    <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+    <parent link="anymal"/>
+    <child link="battery"/>
+  </joint>
+  <joint name="base_bottom_shell" type="fixed">
+    <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+    <parent link="anymal"/>
+    <child link="bottom_shell"/>
+  </joint>
+  <joint name="base_face_front" type="fixed">
+    <origin xyz="0.4145 0. 0. " rpy="0. 0. 0."/>
+    <parent link="anymal"/>
+    <child link="face_front"/>
+  </joint>
+  <joint name="base_face_rear" type="fixed">
+    <origin xyz="-0.4145 0. 0. " rpy="0. 0. -3.1415925"/>
+    <parent link="anymal"/>
+    <child link="face_rear"/>
+  </joint>
+  <joint name="base_handle" type="fixed">
+    <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+    <parent link="anymal"/>
+    <child link="handle"/>
+  </joint>
+  <joint name="base_hatch" type="fixed">
+    <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+    <parent link="anymal"/>
+    <child link="hatch"/>
+  </joint>
+  <joint name="base_remote" type="fixed">
+    <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+    <parent link="anymal"/>
+    <child link="remote"/>
+  </joint>
+  <joint name="base_to_depth_camera_left_camera" type="fixed">
+    <origin xyz="0. 0.07646 0.02905" rpy="0. 0.5235988 1.5707964"/>
+    <parent link="anymal"/>
+    <child link="depth_camera_left_camera"/>
+  </joint>
+  <joint name="base_to_depth_camera_right_camera" type="fixed">
+    <origin xyz="0. -0.07646 0.02905" rpy="0. 0.5235988 -1.5707964"/>
+    <parent link="anymal"/>
+    <child link="depth_camera_right_camera"/>
+  </joint>
+  <joint name="base_to_docking_hatch_cover" type="fixed">
+    <origin xyz="0.343 0. -0.07 " rpy="0. 0. 0."/>
+    <parent link="anymal"/>
+    <child link="docking_hatch_cover"/>
+  </joint>
+  <joint name="base_to_lidar_cage" type="fixed">
+    <origin xyz="-0.364 0. 0.0735" rpy="0. 0. 0."/>
+    <parent link="anymal"/>
+    <child link="lidar_cage"/>
+  </joint>
+  <joint name="base_top_shell" type="fixed">
+    <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+    <parent link="anymal"/>
+    <child link="top_shell"/>
+  </joint>
+  <joint name="face_front_to_depth_camera_front_camera" type="fixed">
+    <origin xyz="0.04715 0. -0.0292 " rpy="0. 0.5235988 0. "/>
+    <parent link="face_front"/>
+    <child link="depth_camera_front_camera"/>
+  </joint>
+  <joint name="face_front_to_wide_angle_camera_front_camera" type="fixed">
+    <origin xyz="0.0985 0. 0.01497" rpy="0. 0. 0."/>
+    <parent link="face_front"/>
+    <child link="wide_angle_camera_front_camera"/>
+  </joint>
+  <joint name="face_rear_to_depth_camera_rear_camera" type="fixed">
+    <origin xyz="0.04715 0. -0.0292 " rpy="0. 0.5235988 0. "/>
+    <parent link="face_rear"/>
+    <child link="depth_camera_rear_camera"/>
+  </joint>
+  <joint name="face_rear_to_wide_angle_camera_rear_camera" type="fixed">
+    <origin xyz="0.0985 0. 0.01497" rpy="0. 0. 0."/>
+    <parent link="face_rear"/>
+    <child link="wide_angle_camera_rear_camera"/>
+  </joint>
+  <joint name="imu_joint" type="fixed">
+    <origin xyz="0.2488 0.00835 0.04628" rpy="0. 0. 1.5707964"/>
+    <parent link="anymal"/>
+    <child link="imu_link"/>
+  </joint>
+  <joint name="lidar_cage_to_lidar" type="fixed">
+    <origin xyz="0. 0. 0.0687" rpy="0. 0. -1.5707964"/>
+    <parent link="lidar_cage"/>
+    <child link="lidar"/>
+  </joint>
+  <link name="LF_FOOT">
+    <inertial>
+      <origin xyz="0.00948 -0.00948 0.1468 " rpy="0. 0. 0."/>
+      <mass value="0.25"/>
+      <inertia ixx="0.0031717" ixy="0." ixz="0." iyy="0.0031717" iyz="0." izz="0.0000832"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0. -0. 0.0000002" rpy="0. 0. -0.7853983"/>
+      <geometry>
+        <mesh filename="meshes/LF_FOOT_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0. -0. 0.1689852" rpy="0. 0. 0."/>
+      <geometry>
+        <cylinder radius="0.0175" length="0.282504"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0. -0. 0.0225002" rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="LF_HIP">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.001"/>
+      <inertia ixx="0.000001" ixy="0." ixz="0." iyy="0.000001" iyz="0." izz="0.000001"/>
+    </inertial>
+  </link>
+  <link name="LF_SHANK">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.001"/>
+      <inertia ixx="0.000001" ixy="0." ixz="0." iyy="0.000001" iyz="0." izz="0.000001"/>
+    </inertial>
+  </link>
+  <link name="LF_THIGH">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.001"/>
+      <inertia ixx="0.000001" ixy="0." ixz="0." iyy="0.000001" iyz="0." izz="0.000001"/>
+    </inertial>
+  </link>
+  <link name="LF_hip_fixed">
+    <inertial>
+      <origin xyz="0.048 0.008 -0.003" rpy="0. 0. 0."/>
+      <mass value="0.74"/>
+      <inertia ixx="0.0013931" ixy="0." ixz="0." iyy="0.0037986" iyz="0." izz="0.0038975"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="meshes/LF_hip_fixed_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="LF_shank_fixed">
+    <inertial>
+      <origin xyz="0.03463 0.00688 0.00098" rpy="0. 0. 0."/>
+      <mass value="0.33742"/>
+      <inertia ixx="0.0003275" ixy="0." ixz="0." iyy="0.0011097" iyz="0." izz="0.0008939"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. -0.0000002"/>
+      <geometry>
+        <mesh filename="meshes/LF_shank_fixed_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0.02 0. " rpy="1.5707964 0. -0.0000002"/>
+      <geometry>
+        <cylinder radius="0.06" length="0.04"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.057499 0.02 0. " rpy="1.5707964 0. -0.0000002"/>
+      <geometry>
+        <box size="0.114998 0.0675 0.04 "/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="LF_thigh_fixed">
+    <inertial>
+      <origin xyz="0. 0.018 -0.169" rpy="0. 0. 0."/>
+      <mass value="1.03"/>
+      <inertia ixx="0.0186445" ixy="0." ixz="0." iyy="0.0193126" iyz="0." izz="0.0028384"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. -0."/>
+      <geometry>
+        <mesh filename="meshes/LF_thigh_fixed_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0.04 0. " rpy="1.5707964 0. -0. "/>
+      <geometry>
+        <cylinder radius="0.065" length="0.08"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0. 0.03 -0.1413135" rpy="0. 0. -0."/>
+      <geometry>
+        <box size="0.075 0.06 0.282627"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="LH_FOOT">
+    <inertial>
+      <origin xyz="-0.00948 -0.00948 0.1468 " rpy="0. 0. 0."/>
+      <mass value="0.25"/>
+      <inertia ixx="0.0031717" ixy="0." ixz="0." iyy="0.0031717" iyz="0." izz="0.0000832"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0003301 -0. -0.0000855" rpy="0. 0. -2.3561945"/>
+      <geometry>
+        <mesh filename="meshes/LH_FOOT_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.0003301 -0. 0.1688994" rpy="0. 0. 0."/>
+      <geometry>
+        <cylinder radius="0.0175" length="0.282504"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0003301 -0. 0.0224145" rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="LH_HIP">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.001"/>
+      <inertia ixx="0.000001" ixy="0." ixz="0." iyy="0.000001" iyz="0." izz="0.000001"/>
+    </inertial>
+  </link>
+  <link name="LH_SHANK">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.001"/>
+      <inertia ixx="0.000001" ixy="0." ixz="0." iyy="0.000001" iyz="0." izz="0.000001"/>
+    </inertial>
+  </link>
+  <link name="LH_THIGH">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.001"/>
+      <inertia ixx="0.000001" ixy="0." ixz="0." iyy="0.000001" iyz="0." izz="0.000001"/>
+    </inertial>
+  </link>
+  <link name="LH_hip_fixed">
+    <inertial>
+      <origin xyz="-0.048 0.008 -0.003" rpy="0. 0. 0."/>
+      <mass value="0.74"/>
+      <inertia ixx="0.0013931" ixy="0." ixz="0." iyy="0.0037986" iyz="0." izz="0.0038975"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 3.1415925"/>
+      <geometry>
+        <mesh filename="meshes/LH_hip_fixed_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="LH_shank_fixed">
+    <inertial>
+      <origin xyz="-0.03463 0.00688 0.00098" rpy="0. 0. 0."/>
+      <mass value="0.33742"/>
+      <inertia ixx="0.0003275" ixy="0." ixz="0." iyy="0.0011097" iyz="0." izz="0.0008939"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. -0.0009765 3.1415923"/>
+      <geometry>
+        <mesh filename="meshes/LH_shank_fixed_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0.02 0. " rpy="1.5707964 0.0009765 -0.0000002"/>
+      <geometry>
+        <cylinder radius="0.06" length="0.04"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.057499 0.02 0.0000561" rpy="1.5707964 0.0009765 -0.0000002"/>
+      <geometry>
+        <box size="0.114998 0.0675 0.04 "/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="LH_thigh_fixed">
+    <inertial>
+      <origin xyz="0. 0.018 -0.169" rpy="0. 0. 0."/>
+      <mass value="1.03"/>
+      <inertia ixx="0.0186445" ixy="0." ixz="0." iyy="0.0193126" iyz="0." izz="0.0028384"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0.0006905 -0. "/>
+      <geometry>
+        <mesh filename="meshes/LH_thigh_fixed_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0.04 0. " rpy="1.5707964 0.0006905 -0. "/>
+      <geometry>
+        <cylinder radius="0.065" length="0.08"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0000976 0.03 -0.1413135" rpy="0. 0.0006905 -0. "/>
+      <geometry>
+        <box size="0.075 0.06 0.282627"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="RF_FOOT">
+    <inertial>
+      <origin xyz="0.00948 0.00948 0.1468 " rpy="0. 0. 0."/>
+      <mass value="0.25"/>
+      <inertia ixx="0.0031717" ixy="0." ixz="0." iyy="0.0031717" iyz="0." izz="0.0000832"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0. 0. 0.0000002" rpy="0. 0. 0.7853983"/>
+      <geometry>
+        <mesh filename="meshes/RF_FOOT_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0. 0. 0.1689852" rpy="0. 0. 0."/>
+      <geometry>
+        <cylinder radius="0.0175" length="0.282504"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0. 0. 0.0225002" rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="RF_HIP">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.001"/>
+      <inertia ixx="0.000001" ixy="0." ixz="0." iyy="0.000001" iyz="0." izz="0.000001"/>
+    </inertial>
+  </link>
+  <link name="RF_SHANK">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.001"/>
+      <inertia ixx="0.000001" ixy="0." ixz="0." iyy="0.000001" iyz="0." izz="0.000001"/>
+    </inertial>
+  </link>
+  <link name="RF_THIGH">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.001"/>
+      <inertia ixx="0.000001" ixy="0." ixz="0." iyy="0.000001" iyz="0." izz="0.000001"/>
+    </inertial>
+  </link>
+  <link name="RF_hip_fixed">
+    <inertial>
+      <origin xyz="0.048 -0.008 -0.003" rpy="0. 0. 0."/>
+      <mass value="0.74"/>
+      <inertia ixx="0.0013931" ixy="0." ixz="0." iyy="0.0037986" iyz="0." izz="0.0038975"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="meshes/RF_hip_fixed_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="RF_shank_fixed">
+    <inertial>
+      <origin xyz="0.03463 -0.00688 0.00098" rpy="0. 0. 0."/>
+      <mass value="0.33742"/>
+      <inertia ixx="0.0003275" ixy="0." ixz="0." iyy="0.0011097" iyz="0." izz="0.0008939"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0.0000002"/>
+      <geometry>
+        <mesh filename="meshes/RF_shank_fixed_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. -0.02 0. " rpy="1.5707964 0. 0.0000002"/>
+      <geometry>
+        <cylinder radius="0.06" length="0.04"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.057499 -0.02 0. " rpy="1.5707964 0. 0.0000002"/>
+      <geometry>
+        <box size="0.114998 0.0675 0.04 "/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="RF_thigh_fixed">
+    <inertial>
+      <origin xyz="0. -0.018 -0.169" rpy="0. 0. 0."/>
+      <mass value="1.03"/>
+      <inertia ixx="0.0186445" ixy="0." ixz="0." iyy="0.0193126" iyz="0." izz="0.0028384"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 3.1415925"/>
+      <geometry>
+        <mesh filename="meshes/RF_thigh_fixed_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. -0.04 0. " rpy="1.5707964 0. 0. "/>
+      <geometry>
+        <cylinder radius="0.065" length="0.08"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0. -0.03 -0.1413135" rpy="0. 0. 0."/>
+      <geometry>
+        <box size="0.075 0.06 0.282627"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="RH_FOOT">
+    <inertial>
+      <origin xyz="-0.00948 0.00948 0.1468 " rpy="0. 0. 0."/>
+      <mass value="0.25"/>
+      <inertia ixx="0.0031717" ixy="0." ixz="0." iyy="0.0031717" iyz="0." izz="0.0000832"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.0003299 0. 0.0000862" rpy="0. 0. 2.3561945"/>
+      <geometry>
+        <mesh filename="meshes/RH_FOOT_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.0003299 0. 0.1690712" rpy="0. 0. 0."/>
+      <geometry>
+        <cylinder radius="0.0175" length="0.282504"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0003299 0. 0.0225862" rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="RH_HIP">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.001"/>
+      <inertia ixx="0.000001" ixy="0." ixz="0." iyy="0.000001" iyz="0." izz="0.000001"/>
+    </inertial>
+  </link>
+  <link name="RH_SHANK">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.001"/>
+      <inertia ixx="0.000001" ixy="0." ixz="0." iyy="0.000001" iyz="0." izz="0.000001"/>
+    </inertial>
+  </link>
+  <link name="RH_THIGH">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.001"/>
+      <inertia ixx="0.000001" ixy="0." ixz="0." iyy="0.000001" iyz="0." izz="0.000001"/>
+    </inertial>
+  </link>
+  <link name="RH_hip_fixed">
+    <inertial>
+      <origin xyz="-0.048 -0.008 -0.003" rpy="0. 0. 0."/>
+      <mass value="0.74"/>
+      <inertia ixx="0.0013931" ixy="0." ixz="0." iyy="0.0037986" iyz="0." izz="0.0038975"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. -0. 3.1415925"/>
+      <geometry>
+        <mesh filename="meshes/RH_hip_fixed_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="RH_shank_fixed">
+    <inertial>
+      <origin xyz="-0.03463 -0.00688 0.00098" rpy="0. 0. 0."/>
+      <mass value="0.33742"/>
+      <inertia ixx="0.0003275" ixy="0." ixz="0." iyy="0.0011097" iyz="0." izz="0.0008939"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="-0. 0.0009765 -3.1415925"/>
+      <geometry>
+        <mesh filename="meshes/RH_shank_fixed_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. -0.02 0. " rpy="1.5707964 -0.0009765 0.0000002"/>
+      <geometry>
+        <cylinder radius="0.06" length="0.04"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.057499 -0.02 -0.0000561" rpy="1.5707964 -0.0009765 0.0000002"/>
+      <geometry>
+        <box size="0.114998 0.0675 0.04 "/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="RH_thigh_fixed">
+    <inertial>
+      <origin xyz="0. -0.018 -0.169" rpy="0. 0. 0."/>
+      <mass value="1.03"/>
+      <inertia ixx="0.0186445" ixy="0." ixz="0." iyy="0.0193126" iyz="0." izz="0.0028384"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="-0. 0.0006905 3.1415925"/>
+      <geometry>
+        <mesh filename="meshes/RH_thigh_fixed_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. -0.04 0. " rpy="1.5707964 -0.0006905 0. "/>
+      <geometry>
+        <cylinder radius="0.065" length="0.08"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0000976 -0.03 -0.1413135" rpy="0. -0.0006905 0. "/>
+      <geometry>
+        <box size="0.075 0.06 0.282627"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="anymal">
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="meshes/base_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <box size="0.58 0.14 0.18"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.2175 0.07 0. " rpy="0. 1.5707963 0. "/>
+      <geometry>
+        <cylinder radius="0.09" length="0.145"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.2175 0.07 0. " rpy="0. 1.5707963 0. "/>
+      <geometry>
+        <cylinder radius="0.09" length="0.145"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.2175 -0.07 0. " rpy="0. 1.5707963 0. "/>
+      <geometry>
+        <cylinder radius="0.09" length="0.145"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.2175 -0.07 0. " rpy="0. 1.5707963 0. "/>
+      <geometry>
+        <cylinder radius="0.09" length="0.145"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="anymal_LF_HAA">
+    <inertial>
+      <origin xyz="-0.063 0.00007 0.00046" rpy="0. 0. 0."/>
+      <mass value="2.04"/>
+      <inertia ixx="0.001053" ixy="0." ixz="0." iyy="0.0018055" iyz="0." izz="0.0017658"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="meshes/anymal_LF_HAA_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="anymal_LF_HFE">
+    <inertial>
+      <origin xyz="-0.063 0.00007 0.00046" rpy="0. 0. 0."/>
+      <mass value="2.04"/>
+      <inertia ixx="0.001053" ixy="0." ixz="0." iyy="0.0018055" iyz="0." izz="0.0017658"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="meshes/anymal_LF_HFE_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.07 0. 0. " rpy="-0. 1.5707963 0. "/>
+      <geometry>
+        <cylinder radius="0.05" length="0.14"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="anymal_LF_KFE">
+    <inertial>
+      <origin xyz="-0.063 0.00007 0.00046" rpy="0. 0. 0."/>
+      <mass value="2.04"/>
+      <inertia ixx="0.001053" ixy="0." ixz="0." iyy="0.0018055" iyz="0." izz="0.0017658"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0. 0. 0.0000001" rpy="0. 0. 0.0000002"/>
+      <geometry>
+        <mesh filename="meshes/anymal_LF_KFE_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.07 -0. 0.0000001" rpy="-0.0000002 1.5707963 0. "/>
+      <geometry>
+        <cylinder radius="0.05" length="0.14"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="anymal_LH_HAA">
+    <inertial>
+      <origin xyz="-0.063 0.00007 0.00046" rpy="0. 0. 0."/>
+      <mass value="2.04"/>
+      <inertia ixx="0.001053" ixy="0." ixz="0." iyy="0.0018055" iyz="0." izz="0.0017658"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="meshes/anymal_LH_HAA_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="anymal_LH_HFE">
+    <inertial>
+      <origin xyz="-0.063 0.00007 0.00046" rpy="0. 0. 0."/>
+      <mass value="2.04"/>
+      <inertia ixx="0.001053" ixy="0." ixz="0." iyy="0.0018055" iyz="0." izz="0.0017658"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. -0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="meshes/anymal_LH_HFE_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.07 -0. 0. " rpy="-0. 1.5707963 0. "/>
+      <geometry>
+        <cylinder radius="0.05" length="0.14"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="anymal_LH_KFE">
+    <inertial>
+      <origin xyz="-0.063 0.00007 0.00046" rpy="0. 0. 0."/>
+      <mass value="2.04"/>
+      <inertia ixx="0.001053" ixy="0." ixz="0." iyy="0.0018055" iyz="0." izz="0.0017658"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0. -0.0001968 0.0000001" rpy="-0.0006905 0. 0.0000002"/>
+      <geometry>
+        <mesh filename="meshes/anymal_LH_KFE_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.07 -0.0001968 0.0000001" rpy="-1.5708461 1.5701058 -1.5708458"/>
+      <geometry>
+        <cylinder radius="0.05" length="0.14"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="anymal_RF_HAA">
+    <inertial>
+      <origin xyz="-0.063 0.00007 0.00046" rpy="0. 0. 0."/>
+      <mass value="2.04"/>
+      <inertia ixx="0.001053" ixy="0." ixz="0." iyy="0.0018055" iyz="0." izz="0.0017658"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="meshes/anymal_RF_HAA_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="anymal_RF_HFE">
+    <inertial>
+      <origin xyz="-0.063 0.00007 0.00046" rpy="0. 0. 0."/>
+      <mass value="2.04"/>
+      <inertia ixx="0.001053" ixy="0." ixz="0." iyy="0.0018055" iyz="0." izz="0.0017658"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. -0. 0." rpy="0. 0. -0."/>
+      <geometry>
+        <mesh filename="meshes/anymal_RF_HFE_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.07 -0. 0. " rpy="0. 1.5707963 0. "/>
+      <geometry>
+        <cylinder radius="0.05" length="0.14"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="anymal_RF_KFE">
+    <inertial>
+      <origin xyz="-0.063 0.00007 0.00046" rpy="0. 0. 0."/>
+      <mass value="2.04"/>
+      <inertia ixx="0.001053" ixy="0." ixz="0." iyy="0.0018055" iyz="0." izz="0.0017658"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0. 0. 0.0000001" rpy="0. 0. -0.0000002"/>
+      <geometry>
+        <mesh filename="meshes/anymal_RF_KFE_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.07 0. 0.0000001" rpy="0.0000002 1.5707963 0. "/>
+      <geometry>
+        <cylinder radius="0.05" length="0.14"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="anymal_RH_HAA">
+    <inertial>
+      <origin xyz="-0.063 0.00007 0.00046" rpy="0. 0. 0."/>
+      <mass value="2.04"/>
+      <inertia ixx="0.001053" ixy="0." ixz="0." iyy="0.0018055" iyz="0." izz="0.0017658"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="meshes/anymal_RH_HAA_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="anymal_RH_HFE">
+    <inertial>
+      <origin xyz="-0.063 0.00007 0.00046" rpy="0. 0. 0."/>
+      <mass value="2.04"/>
+      <inertia ixx="0.001053" ixy="0." ixz="0." iyy="0.0018055" iyz="0." izz="0.0017658"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. -0." rpy="0. 0. -0."/>
+      <geometry>
+        <mesh filename="meshes/anymal_RH_HFE_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.07 0. -0. " rpy="0. 1.5707963 0. "/>
+      <geometry>
+        <cylinder radius="0.05" length="0.14"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="anymal_RH_KFE">
+    <inertial>
+      <origin xyz="-0.063 0.00007 0.00046" rpy="0. 0. 0."/>
+      <mass value="2.04"/>
+      <inertia ixx="0.001053" ixy="0." ixz="0." iyy="0.0018055" iyz="0." izz="0.0017658"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0. -0.0001968 0.0000001" rpy="-0.0006905 -0. -0.0000002"/>
+      <geometry>
+        <mesh filename="meshes/anymal_RH_KFE_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.07 -0.0001968 0.0000001" rpy="-1.5708457 1.5701058 -1.5708458"/>
+      <geometry>
+        <cylinder radius="0.05" length="0.14"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="battery">
+    <inertial>
+      <origin xyz="-0.00067 -0.00023 -0.03362" rpy="0. 0. 0."/>
+      <mass value="5.5342498"/>
+      <inertia ixx="0.0074947" ixy="0." ixz="0." iyy="0.0722339" iyz="0." izz="0.0748272"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="meshes/battery_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="bottom_shell">
+    <inertial>
+      <origin xyz="-0.00333 0.00001 -0.07705" rpy="0. 0. 0."/>
+      <mass value="1.15"/>
+      <inertia ixx="0.0092735" ixy="0." ixz="0." iyy="0.0613439" iyz="0." izz="0.0685353"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="meshes/bottom_shell_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="depth_camera_front_camera">
+    <inertial>
+      <origin xyz="-0.021 -0.002 0.025" rpy="0. 0. 0."/>
+      <mass value="0.16043"/>
+      <inertia ixx="0.0006371" ixy="0." ixz="0." iyy="0.0009294" iyz="0." izz="0.0004846"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0.0000001 0. "/>
+      <geometry>
+        <mesh filename="meshes/depth_camera_front_camera_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="depth_camera_left_camera">
+    <inertial>
+      <origin xyz="-0.021 -0.002 0.025" rpy="0. 0. 0."/>
+      <mass value="0.16043"/>
+      <inertia ixx="0.0006371" ixy="0." ixz="0." iyy="0.0009294" iyz="0." izz="0.0004846"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="-0. 0. 0.0000001"/>
+      <geometry>
+        <mesh filename="meshes/depth_camera_left_camera_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="depth_camera_rear_camera">
+    <inertial>
+      <origin xyz="-0.021 -0.002 0.025" rpy="0. 0. 0."/>
+      <mass value="0.16043"/>
+      <inertia ixx="0.0006371" ixy="0." ixz="0." iyy="0.0009294" iyz="0." izz="0.0004846"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="meshes/depth_camera_rear_camera_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="depth_camera_right_camera">
+    <inertial>
+      <origin xyz="-0.021 -0.002 0.025" rpy="0. 0. 0."/>
+      <mass value="0.16043"/>
+      <inertia ixx="0.0006371" ixy="0." ixz="0." iyy="0.0009294" iyz="0." izz="0.0004846"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. -0.0000001"/>
+      <geometry>
+        <mesh filename="meshes/depth_camera_right_camera_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="docking_hatch_cover">
+    <inertial>
+      <origin xyz="-0.003 0. 0.005" rpy="0. 0. 0."/>
+      <mass value="0.065"/>
+      <inertia ixx="0.0006328" ixy="0." ixz="0." iyy="0.0011097" iyz="0." izz="0.0017188"/>
+    </inertial>
+  </link>
+  <link name="face_front">
+    <inertial>
+      <origin xyz="0.042 -0.001 0.004" rpy="0. 0. 0."/>
+      <mass value="0.73"/>
+      <inertia ixx="0.0052386" ixy="0." ixz="0." iyy="0.0026431" iyz="0." izz="0.0043259"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="meshes/face_front_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.055 0. 0. " rpy="0. 0. 0."/>
+      <geometry>
+        <box size="0.11 0.14 0.18"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.055 0.07 0. " rpy="0. 1.5707963 0. "/>
+      <geometry>
+        <cylinder radius="0.09" length="0.11"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.055 -0.07 0. " rpy="0. 1.5707963 0. "/>
+      <geometry>
+        <cylinder radius="0.09" length="0.11"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="face_rear">
+    <inertial>
+      <origin xyz="0.042 -0.001 0.004" rpy="0. 0. 0."/>
+      <mass value="0.73"/>
+      <inertia ixx="0.0052386" ixy="0." ixz="0." iyy="0.0026431" iyz="0." izz="0.0043259"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="meshes/face_rear_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.055 0. 0. " rpy="0. 0. 0."/>
+      <geometry>
+        <box size="0.11 0.14 0.18"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.055 0.07 0. " rpy="0. 1.5707963 0. "/>
+      <geometry>
+        <cylinder radius="0.09" length="0.11"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.055 -0.07 0. " rpy="0. 1.5707963 0. "/>
+      <geometry>
+        <cylinder radius="0.09" length="0.11"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="handle">
+    <inertial>
+      <origin xyz="0.37801 0. 0.1372 " rpy="0. 0. 0."/>
+      <mass value="0.314"/>
+      <inertia ixx="0.0015257" ixy="0." ixz="0." iyy="0.0007158" iyz="0." izz="0.0011648"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="meshes/handle_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="hatch">
+    <inertial>
+      <origin xyz="0.116 0. 0.0758" rpy="0. 0. 0."/>
+      <mass value="0.142"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.116 0. 0.073" rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="meshes/hatch_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="imu_link">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.01"/>
+      <inertia ixx="0.0000006" ixy="0." ixz="0." iyy="0.000001" iyz="0." izz="0.0000006"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0.005" rpy="0. 0. 0."/>
+      <geometry>
+        <box size="0.024 0.024 0.01 "/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0.005" rpy="0. 0. 0."/>
+      <geometry>
+        <box size="0.024 0.024 0.01 "/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="lidar">
+    <inertial>
+      <origin xyz="-0.012 0.001 -0.008" rpy="0. 0. 0."/>
+      <mass value="0.695"/>
+      <inertia ixx="0.0008468" ixy="0." ixz="0." iyy="0.0013676" iyz="0." izz="0.0013637"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. -0." rpy="0. 0. -0."/>
+      <geometry>
+        <mesh filename="meshes/lidar_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="lidar_cage">
+    <inertial>
+      <origin xyz="0.002 0. 0.099" rpy="0. 0. 0."/>
+      <mass value="0.545"/>
+      <inertia ixx="0.0031563" ixy="0." ixz="0." iyy="0.0023572" iyz="0." izz="0.0013265"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="meshes/lidar_cage_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0.06" rpy="0. 0. 0."/>
+      <geometry>
+        <cylinder radius="0.07" length="0.12"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="remote">
+    <inertial>
+      <origin xyz="-0.171 0.002 0.096" rpy="0. 0. 0."/>
+      <mass value="0.3262"/>
+      <inertia ixx="0.0005285" ixy="0." ixz="0." iyy="0.001165" iyz="0." izz="0.0012403"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="meshes/remote_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="top_shell">
+    <inertial>
+      <origin xyz="-0.00777 -0.00013 0.06523" rpy="0. 0. 0."/>
+      <mass value="0.534"/>
+      <inertia ixx="0.0066479" ixy="0." ixz="0." iyy="0.0258739" iyz="0." izz="0.031523"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="meshes/top_shell_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="wide_angle_camera_front_camera">
+    <inertial>
+      <origin xyz="-0.053 -0.001 0.025" rpy="0. 0. 0."/>
+      <mass value="0.287"/>
+      <inertia ixx="0.0005592" ixy="0." ixz="0." iyy="0.0009465" iyz="0." izz="0.0004931"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="meshes/wide_angle_camera_front_camera_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="wide_angle_camera_rear_camera">
+    <inertial>
+      <origin xyz="-0.053 -0.001 0.025" rpy="0. 0. 0."/>
+      <mass value="0.287"/>
+      <inertia ixx="0.0005592" ixy="0." ixz="0." iyy="0.0009465" iyz="0." izz="0.0004931"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="meshes/wide_angle_camera_rear_camera_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+</robot>

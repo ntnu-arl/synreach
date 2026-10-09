@@ -1,0 +1,17 @@
+{
+    "version": "1.0",
+    "file_records": [
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/IsaacLab/Robots/Unitree/H1/h1.usd",
+            "source_hash": "700a395d4b87af6b903ac57226bce41c67887e5e",
+            "target_url": "./h1.usd",
+            "target_hash": "c4f3ac20dc242f0520351d8bb5140d75d5ade74d"
+        },
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/IsaacLab/Robots/Unitree/H1/instanceable_meshes.usd",
+            "source_hash": "e2a548645ebcb66c8e4d3dc66fd68654ae31caad",
+            "target_url": "./instanceable_meshes.usd",
+            "target_hash": "67b01b0baad29f44c67196edb8203857e3cac76c"
+        }
+    ]
+}

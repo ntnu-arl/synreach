@@ -1,0 +1,14 @@
+# Isaac Sim 4.5 + Isaac Lab are installed separately (see README). Python deps used by the pipeline:
+numpy
+scipy
+pandas
+tqdm
+trimesh
+open3d
+faiss-cpu
+opencv-python
+matplotlib
+pyvista
+torch_cluster
+# cuRobo (https://github.com/NVlabs/curobo) is installed from source, then:
+#   python scripts/install_curobo_content.py

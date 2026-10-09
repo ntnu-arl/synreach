@@ -1,0 +1,11 @@
+{
+    "version": "1.0",
+    "file_records": [
+        {
+            "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/Clearpath/Jackal/jackal_basic.usd",
+            "source_hash": "7688f9dc904c2b34eae59ef726ed176632264e18",
+            "target_url": "./jackal_basic.usd",
+            "target_hash": "5853aa0c66facc2af30af29f423d55e4de783dfe"
+        }
+    ]
+}

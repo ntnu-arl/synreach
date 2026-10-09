@@ -1,0 +1,85 @@
+<mujoco model="ridgeback_franka_fixed">
+  <compiler angle="radian"/>
+
+  <asset>
+    <mesh name="base_link_collisions_mesh_0" content_type="model/obj" file="meshes/base_link_collisions_mesh_0.obj"/>
+    <mesh name="base_link_collisions_mesh_1" content_type="model/obj" file="meshes/base_link_collisions_mesh_1.obj"/>
+    <mesh name="panda_mobile_panda_hand_collisions" content_type="model/obj" file="meshes/panda_mobile_panda_hand_collisions.obj"/>
+    <mesh name="panda_mobile_panda_leftfinger_collisions" content_type="model/obj" file="meshes/panda_mobile_panda_leftfinger_collisions.obj"/>
+    <mesh name="panda_mobile_panda_link0_collisions" content_type="model/obj" file="meshes/panda_mobile_panda_link0_collisions.obj"/>
+    <mesh name="panda_mobile_panda_link1_collisions" content_type="model/obj" file="meshes/panda_mobile_panda_link1_collisions.obj"/>
+    <mesh name="panda_mobile_panda_link2_collisions" content_type="model/obj" file="meshes/panda_mobile_panda_link2_collisions.obj"/>
+    <mesh name="panda_mobile_panda_link3_collisions" content_type="model/obj" file="meshes/panda_mobile_panda_link3_collisions.obj"/>
+    <mesh name="panda_mobile_panda_link4_collisions" content_type="model/obj" file="meshes/panda_mobile_panda_link4_collisions.obj"/>
+    <mesh name="panda_mobile_panda_link5_collisions" content_type="model/obj" file="meshes/panda_mobile_panda_link5_collisions.obj"/>
+    <mesh name="panda_mobile_panda_link6_collisions" content_type="model/obj" file="meshes/panda_mobile_panda_link6_collisions.obj"/>
+    <mesh name="panda_mobile_panda_link7_collisions" content_type="model/obj" file="meshes/panda_mobile_panda_link7_collisions.obj"/>
+    <mesh name="panda_mobile_panda_rightfinger_collisions" content_type="model/obj" file="meshes/panda_mobile_panda_rightfinger_collisions.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="dummy_base_x">
+      <inertial pos="0 0 0" mass="0.0001" diaginertia="0.001 0.001 0.001"/>
+      <joint name="dummy_base_prismatic_x_joint" type="slide" range="-600.28 600.28" actuatorfrcrange="-4800 4800" axis="1 0 0"/>
+      <body name="dummy_base_y" quat="0.707107 0 0 0.707107">
+        <inertial pos="0 0 0" mass="0.0001" diaginertia="0.001 0.001 0.001"/>
+        <joint name="dummy_base_prismatic_y_joint" type="slide" range="-600.28 600.28" actuatorfrcrange="-4800 4800" axis="1 0 0"/>
+        <body name="base_link" quat="0.5 -0.5 -0.5 -0.5">
+          <inertial pos="0.0198406 0.00194975 0.0582397" quat="0.654809 -0.267549 -0.266818 0.654561" mass="169.564" diaginertia="8.53745 5.89217 4.97391"/>
+          <joint name="dummy_base_revolute_z_joint" range="-600.28 600.28" actuatorfrcrange="-4800 4800" axis="1 0 0"/>
+          <geom pos="0 0 0" quat="0.707107 0 0.707107 0" type="mesh" mesh="base_link_collisions_mesh_0"/>
+          <geom pos="0 0 0" quat="0.707107 0 0.707107 0" type="mesh" mesh="base_link_collisions_mesh_1"/>
+          <geom pos="0.28 0 -0.3" quat="0.707107 0 0.707107 0" type="mesh" mesh="panda_mobile_panda_link0_collisions"/>
+          <geom size="0.025 0.025 0.035" pos="0.2208 0 -0.3932" quat="0.707107 0 0.707107 0" type="box"/>
+          <geom size="0.025 0.025 0.035" pos="0.2208 -1.7862e-09 0.3932" quat="1.69842e-07 0.707107 2.73369e-07 0.707107" type="box"/>
+          <body name="panda_mobile_panda_link1" pos="0.613 0 -0.3">
+            <inertial pos="0 0 -0.07" mass="3" diaginertia="0.3 0.3 0.3"/>
+            <joint name="panda_joint1" range="-2.9671 2.9671" actuatorfrcrange="-5220 5220" axis="1 0 0"/>
+            <geom quat="0.707107 0 0.707107 0" type="mesh" mesh="panda_mobile_panda_link1_collisions"/>
+            <body name="panda_mobile_panda_link2" quat="0.707107 0 0 0.707107">
+              <inertial pos="0 -0.1 0" mass="3" diaginertia="0.3 0.3 0.3"/>
+              <joint name="panda_joint2" range="-1.8326 1.8326" actuatorfrcrange="-5220 5220" axis="1 0 0"/>
+              <geom quat="0.707107 0 0.707107 0" type="mesh" mesh="panda_mobile_panda_link2_collisions"/>
+              <body name="panda_mobile_panda_link3" pos="0 -0.316 0" quat="0.707107 0 0 -0.707107">
+                <inertial pos="0.04 0 -0.05" mass="2" diaginertia="0.2 0.2 0.2"/>
+                <joint name="panda_joint3" range="-2.9671 2.9671" actuatorfrcrange="-5220 5220" axis="1 0 0"/>
+                <geom pos="0 0 0" quat="0.707107 0 0.707107 0" type="mesh" mesh="panda_mobile_panda_link3_collisions"/>
+                <body name="panda_mobile_panda_link4" pos="0 0 -0.0825" quat="0.707107 0 0 -0.707107">
+                  <inertial pos="-0.04 0.05 0" mass="2" diaginertia="0.2 0.2 0.2"/>
+                  <joint name="panda_joint4" range="-3 0.087" actuatorfrcrange="-5220 5220" axis="1 0 0"/>
+                  <geom quat="0.707107 0 0.707107 0" type="mesh" mesh="panda_mobile_panda_link4_collisions"/>
+                  <body name="panda_mobile_panda_link5" pos="0 0.384 0.0825" quat="0.707107 0 0 0.707107">
+                    <inertial pos="0 0 -0.15" mass="2" diaginertia="0.2 0.2 0.2"/>
+                    <joint name="panda_joint5" range="-2.9671 2.9671" actuatorfrcrange="-720 720" axis="1 0 0"/>
+                    <geom quat="0.707107 0 0.707107 0" type="mesh" mesh="panda_mobile_panda_link5_collisions"/>
+                    <body name="panda_mobile_panda_link6" quat="0.707107 0 0 -0.707107">
+                      <inertial pos="0.06 0 0" mass="1.5" diaginertia="0.1 0.1 0.1"/>
+                      <joint name="panda_joint6" range="-0.0873 3" actuatorfrcrange="-720 720" axis="1 0 0"/>
+                      <geom pos="0 0 0" quat="0.707107 0 0.707107 0" type="mesh" mesh="panda_mobile_panda_link6_collisions"/>
+                      <body name="panda_mobile_panda_link7" pos="0 0 -0.088" quat="0.707107 0 0 -0.707107">
+                        <inertial pos="0.0564632 0 0.0377918" quat="0.0854433 0.843854 0.345093 0.401897" mass="1.05843" diaginertia="0.0580071 0.0566727 0.0527902"/>
+                        <joint name="panda_joint7" range="-2.9671 2.9671" actuatorfrcrange="-720 720" axis="1 0 0"/>
+                        <geom pos="0 0 0" quat="0.707107 0 0.707107 0" type="mesh" mesh="panda_mobile_panda_link7_collisions"/>
+                        <geom pos="0.107 0 0" quat="0.653281 -0.270598 0.653281 -0.270598" type="mesh" mesh="panda_mobile_panda_hand_collisions"/>
+                        <body name="panda_mobile_panda_leftfinger" pos="0.1654 -1.25217e-09 -3.02301e-09" quat="0.653281 0.270598 0.653281 0.270598">
+                          <inertial pos="0 0 0" mass="0.0140552" diaginertia="4.2e-06 3.9e-06 1.3e-06"/>
+                          <joint name="panda_finger_joint1" type="slide" range="0 0.04" actuatorfrcrange="-1200 1200" axis="1 0 0"/>
+                          <geom quat="0.707107 0 0 -0.707107" type="mesh" mesh="panda_mobile_panda_leftfinger_collisions"/>
+                        </body>
+                        <body name="panda_mobile_panda_rightfinger" pos="0.1654 -1.25217e-09 -3.02301e-09" quat="0.270598 -0.653282 0.270598 -0.653281">
+                          <inertial pos="0 0 0" mass="0.0140552" diaginertia="4.2e-06 3.9e-06 1.3e-06"/>
+                          <joint name="panda_finger_joint2" type="slide" range="0 0.04" actuatorfrcrange="-1200 1200" axis="1 0 0"/>
+                          <geom quat="0.707107 0 0 -0.707107" type="mesh" mesh="panda_mobile_panda_rightfinger_collisions"/>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

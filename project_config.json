@@ -1,0 +1,17 @@
+{
+    "project_root": ".",
+    "objects_subdir": "objects",
+    "obj_lookup_file": "objects/obj_lookup_table.jsonl",
+    "contact_data_subdir": "contact_data",
+    "dataset_dir": "dataset",
+    "dataset_dir_merged": "dataset_merged",
+    "render_output_subdir": "renders",
+    "robots_subdir": "assets/robots",
+    "contact_sampler_subdir": "ContactSampler",
+    "curobo_content_subdir": "curobo_content",
+    "policies": {
+        "anymal_c": "assets/policies/anymal_c/model_8350.pt",
+        "h1": "assets/policies/h1/policy.pt"
+    },
+    "kit_log_dir": "~/.nvidia-omniverse/logs/Kit/Isaac-Sim/4.5"
+}
