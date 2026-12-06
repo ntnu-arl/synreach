@@ -506,9 +506,8 @@ def parse_contact_log(log_path, sim_steps=0, num_envs=0, displacement_threshold_
 
         # A run only ever drives the robot one way, so every entry in this pkl carries the
         # same ContactLogger(gather_mode=...) tag (see contact_logging.py). Runs predating this
-        # field (and the rl_games IK/policy scripts, which never pass gather_mode) log None --
-        # normalize that to the explicit "policy" label so contact_loop.py's per-mode counting
-        # (--random_joints) can tell old/IK-policy rows apart from "random_joint_vel" rows.
+        # field log None -- normalize that to the explicit "policy" label so contact_loop.py's
+        # per-mode counting can tell those legacy rows apart from "random_joint_vel" rows.
         gather_mode = first.get("gather_mode") or "policy"
 
         csv_path = os.path.join(final_data_dir, "metadata.csv")

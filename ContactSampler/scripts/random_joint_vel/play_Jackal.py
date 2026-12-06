@@ -4,8 +4,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 """Contact-sampling driver for the Clearpath Jackal, driving the wheels with RANDOM velocities
-instead of the goal-directed pursuit controller in ``scripts/rl_games/play_Jackal.py`` (that
-script's docstring explains the OBB/log-scraping machinery shared with this one).
+instead of a goal-directed pursuit controller.
 
 Unlike the legged/arm robots' ``random_joint_vel/`` scripts, which drive every joint with an
 independent random target, the Jackal's 4 wheel joints aren't independent: all four spin about
@@ -138,8 +137,8 @@ sys.argv = [sys.argv[0]] + hydra_args
 KIT_LOG_DIR = str(cfg["kit_log_dir"])
 
 # Snapshot the log directory BEFORE the app launches, so afterwards we can tell which log is
-# ours: it is the one that did not exist a moment ago. See scripts/rl_games/play_Jackal.py's
-# docstring for why this matters (two contact-gathering jobs can run concurrently).
+# ours: it is the one that did not exist a moment ago (two contact-gathering jobs can run
+# concurrently, so "the newest log" is not reliable).
 try:
     _PRE_EXISTING_LOGS = set(os.listdir(KIT_LOG_DIR))
 except OSError:
@@ -169,11 +168,9 @@ def generate_touching_poses(env, obb_robot, obb_object, num_poses, spawn_gap: fl
     for that pose) out to `spawn_gap` metres beyond it -- drawn fresh per pose so a reset batch
     doesn't all share one clearance.
 
-    Same Minkowski-sum construction as scripts/rl_games/play_Jackal.py, but sampling the
-    placement angle over the FULL circle (that script restricts to the robot's forward
-    half-plane, since its controller always drives forward toward the object; this script's
-    random L/R wheel split has no preferred heading, so there's no reason to bias placement to
-    the front) and pushing outward by a per-pose random gap instead of a fixed --standoff.
+    Minkowski-sum construction, sampling the placement angle over the FULL circle (the random
+    L/R wheel split has no preferred heading, so there's no reason to bias placement to the
+    front) and pushing outward by a per-pose random gap.
 
     :param obb_robot: Dict containing "width" and "height"
     :param obb_object: Dict containing "width", "height", and "angle_offset"
@@ -395,7 +392,7 @@ def main():
     print(f"[INFO] Using Object USD: {env_cfg.usd_path}")
 
     obj_obb = get_usd_local_obb(env_cfg.usd_path)
-    # Restrict the robot OBB to /jackal/base_link -- same reasoning as scripts/rl_games/play_Jackal.py.
+    # Restrict the robot OBB to /jackal/base_link.
     robot_obb = get_usd_local_obb(usd_path=JACKAL_USD_PATH, target_prim="/jackal/base_link", force_angle=True)
 
     print(f"obj_obb: {obj_obb}")
@@ -419,9 +416,8 @@ def main():
     # sim.dt=1/120, decimation=2 -> env.step()=1/60s; step_decimation=6 -> logger slot
     # spacing=0.1s; history_length=5 -> 0.5s history window (matches play_Jackal.py).
     #
-    # spawn_guard_steps: unlike scripts/rl_games/play_Jackal.py (whose --standoff defaults to a
-    # positive gap, so the robot never spawns already touching), this script's spawn_gap lower
-    # bound is 0 -- a pose can spawn exactly touching. A guard is needed so a spawn-time touch
+    # spawn_guard_steps: this script's spawn_gap lower bound is 0 -- a pose can spawn exactly
+    # touching. A guard is needed so a spawn-time touch
     # (never reached by any actual wheel motion) doesn't get logged as a real contact -- same
     # role scripts/random_joint_vel/play_RF.py's --spawn_guard_steps plays for its own
     # object-position-unconditioned arm poses. 12 steps covers the first two real
@@ -429,8 +425,8 @@ def main():
     # as stale post-teleport PhysX data -- see ContactLogger).
     #
     # gather_mode is tagged "random_joint_vel" (not e.g. "random_velocity") on purpose: it's the
-    # same generic "not the goal-directed/policy script" pool tag every other robot's
-    # random_joint_vel/ script uses, and pipeline/contact_loop.py's --random_joints plumbing
+    # same generic pool tag every other robot's random_joint_vel/ script uses, and
+    # pipeline/contact_loop.py's plumbing
     # (gather_mode_for_robot(), _row_matches_mode()) filters/counts metadata.csv rows against
     # that exact string.
     contact_logger = mdp.ContactLogger(
@@ -613,8 +609,6 @@ def main():
                     # -- BLOCK 2: DRIVE WITH RANDOM LEFT/RIGHT WHEEL VELOCITIES ----
                     # Constant per-side command, matching ActionsCfg.base_velocity's
                     # preserve_order=True joint list [front_left, front_right, rear_left, rear_right]
-                    # (see differential_drive_command() in scripts/rl_games/play_Jackal.py for the
-                    # equivalent (v, omega)-based mapping this replaces).
                     actions[:, 0] = left_vel
                     actions[:, 1] = right_vel
                     actions[:, 2] = left_vel

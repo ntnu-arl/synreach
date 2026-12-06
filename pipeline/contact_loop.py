@@ -381,12 +381,11 @@ parser.add_argument("--robot_name", type=str, default="all", help="Robot name (A
 parser.add_argument("--check_loader", action="store_true", help="Run the data loader check instead of the full loop.")
 parser.add_argument("--summary_csv", type=str, default=None, metavar="PATH", help="Also write the per-pair summary (one row per object/robot pair: existing, target, needed, status) to this CSV, so the full picture can be sliced outside the console listing -- which is truncated for big sweeps. Written whether or not --check_loader is passed.")
 parser.add_argument("--up_to_contacts", type=int, default=None, help="Limit per robot-object pair.")
-parser.add_argument("--locomotion", action="store_true", help="For anymal_c and h1 only, drive the robot with its pre-trained LOCOMOTION policy (scripts/locomotion/play_*.py): the robot spawns facing the object a short walk away -- the random_joint_vel spawn envelope pushed out by --extra_spawn_distance (1m by default, see those scripts) -- and walks into it. Contacts land in their own 'locomotion' gather_mode pool, so --up_to_contacts/--match_gather_mode cap that pool alone. Mutually exclusive with --random_joints; other robots have no locomotion script and are skipped.")
+parser.add_argument("--locomotion", action="store_true", help="For anymal_c and h1 only, drive the robot with its pre-trained LOCOMOTION policy (scripts/locomotion/play_*.py): the robot spawns facing the object a short walk away -- the random_joint_vel spawn envelope pushed out by --extra_spawn_distance (1m by default, see those scripts) -- and walks into it. Contacts land in their own 'locomotion' gather_mode pool, so --up_to_contacts/--match_gather_mode cap that pool alone. Without it the robots are driven by their scripts/random_joint_vel/play_*.py variant (independent/random-velocity actuation, 'random_joint_vel' gather_mode pool). Other robots have no locomotion script and are skipped.")
 parser.add_argument("--match_gather_mode", type=str, default=None, metavar="MODE", help="Instead of a fixed --contacts_to_generate/--up_to_contacts target, give each object/robot pair a target equal to how many contacts it ALREADY has in MODE (e.g. --match_gather_mode random_joint_vel while running --locomotion, to gather an equal-sized locomotion pool per object). Pairs with no contacts in MODE get no target and are skipped, so this also restricts the run to whatever is already present under contact_data_root. Rounded by --match_round.")
 parser.add_argument("--match_round", type=int, default=1000, help="Rounding (contacts) applied to --match_gather_mode's matched target, so a pool of e.g. 50,214 asks for a round 50,000 back. 0 disables rounding.")
 parser.add_argument("--num_workers", type=int, default=1, help="Run this many simulation runs CONCURRENTLY, one worker per GPU by default (see --gpus). Each worker pulls the next task off the shared queue, gets its own CUDA_VISIBLE_DEVICES and its own private Kit log file, so two runs can no longer steal each other's contact logs. With >1 worker the console shows sampled, worker-prefixed output; each run's full output is tee'd to a file under the worker's log dir (path printed when the task starts). Background parsing and dataset-generation probes stay in this one parent process, so metadata.csv/stats.csv are still written serially.")
 parser.add_argument("--gpus", type=str, default=None, metavar="IDS", help="Comma-separated GPU indices for workers to use, e.g. --gpus 0,1 (default: every GPU nvidia-smi reports, or whatever CUDA_VISIBLE_DEVICES already restricts this process to). Worker w runs on gpus[w %% len(gpus)], so --num_workers larger than the GPU count deliberately shares GPUs -- watch VRAM.")
-parser.add_argument("--random_joints", action="store_true", help="Where supported (h1, anymal_c, jackal_basic), drive the robot with its scripts/random_joint_vel/play_*.py variant (independent/random-velocity actuation, no IK/walking policy or pursuit controller) instead of the default rl_games/goal-directed script. Existing/needed contact counts are tracked separately per gather mode (via metadata.csv's 'gather_mode' column, tagged 'random_joint_vel' vs 'policy'), so --up_to_contacts caps the mode you're actually running, not the combined total.")
 parser.add_argument("--keep_logs", action="store_true", help="Keep everything this run writes under the Kit log directory: the per-run console tees and every Kit log, including ones whose contacts were parsed successfully or that hold no contacts at all. Off by default -- the run cleans up after itself (see cleanup_run_logs). Note that a Kit log still holding UNPARSED contacts is never deleted either way.")
 parser.add_argument("--inactivity_timeout", type=int, default=INACTIVITY_TIMEOUT, help="Seconds of silence after which a simulation run is killed. A silent run that is still burning CPU is NOT killed at that point -- it gets another window, up to MAX_SILENT_WINDOWS of them (see CPU_PROGRESS_MIN_S) -- so this only ends runs that are both quiet and idle. Raise it if you see runs die during the silent stretch after 'Starting the simulation'.")
 parser.add_argument("--min_free_ram_gb", type=float, default=10.0, help="Hold background jobs (log parses and dataset-generation probes) whenever less than this much RAM is available and a simulation is running. A parse reads a several-hundred-MB log and a generate probe is several GB of torch, while one Isaac Sim run at --num_envs 16000 is ~25GB: unthrottled they push the box into swap, the simulation stops making progress, and it dies to the inactivity timeout or the OOM killer. Held jobs simply stay queued -- nothing is lost -- and run once memory frees up or the last simulation finishes. 0 disables the gate.")
@@ -404,10 +403,6 @@ _VALID_ROBOTS = ("anymal_c", "ridgeback_franka", "h1", "jackal_basic")
 # Robots with a scripts/locomotion/play_*.py (pre-trained locomotion policy) variant.
 _LOCOMOTION_ROBOTS = ("anymal_c", "h1")
 
-if args_cli.random_joints and args_cli.locomotion:
-    parser.error("--random_joints and --locomotion select different gathering scripts (and different "
-                 "gather_mode pools); pass at most one.")
-
 if args_cli.locomotion and args_cli.robot_name != "all" and args_cli.robot_name not in _LOCOMOTION_ROBOTS:
     parser.error(f"--locomotion is only implemented for {_LOCOMOTION_ROBOTS!r}; "
                  f"--robot_name {args_cli.robot_name!r} has no locomotion script.")
@@ -418,8 +413,7 @@ if args_cli.robot_name != "all" and args_cli.robot_name not in _VALID_ROBOTS:
         f"Must be exactly 'all' or one of {_VALID_ROBOTS!r} (case-sensitive, lowercase)."
     )
 
-# Robots that currently have more than one gathering script; maps whether --random_joints
-# selects a distinct gather_mode pool for them. Every other robot only has a single script, so
+# Robots with more than one gathering script, i.e. whose gather_mode pool is tracked. Every other robot only has a single script, so
 # its metadata.csv rows are counted/limited as one pool regardless of this flag.
 _MULTI_MODE_ROBOTS = {"h1", "anymal_c", "jackal_basic"}
 
@@ -432,7 +426,7 @@ def gather_mode_for_robot(robot_name: str) -> str | None:
         # is distinct for them regardless of _MULTI_MODE_ROBOTS.
         return "locomotion"
     if robot_name.lower() in _MULTI_MODE_ROBOTS:
-        return "random_joint_vel" if args_cli.random_joints else "policy"
+        return "random_joint_vel"
     return None
 
 # contact_data_base_dir = os.getenv("CONTACT_DATA_BASE")
@@ -446,8 +440,7 @@ def _row_matches_mode(row, gather_mode_filter):
     gather_mode_filter=None means "don't filter, count everything" -- used for robots
     with only a single gathering script. Rows written before the 'gather_mode' column
     existed (or landed on a metadata.csv whose header predates it) read back as an
-    empty/missing value, which we treat as "policy" since every script before
-    random_joint_vel/play_H1_IKPO.py drove the robot via rl_games IK/policy control."""
+    empty/missing value, which we treat as the legacy "policy" pool."""
     if gather_mode_filter is None:
         return True
     return (row.get("gather_mode") or "policy") == gather_mode_filter
@@ -952,21 +945,8 @@ def build_cmd(task, bounding_radius):
                 "--usd_path", usd_filepath,
                 "--headless",
             ]
-        if args_cli.random_joints:
-            return [
-                sys.executable, str(cfg["play_scripts_root"] / "random_joint_vel/play_Anymal.py"),
-                "--task", args_cli.task,
-                # "--bounding_radius", str(bounding_radius),  # replaced by OBB-based spawning
-                "--num_envs", str(args_cli.num_envs),
-                f"--checkpoint={cfg['anymal_c_checkpoint']}",
-                "--contacts_to_generate", str(int(task['needed'])),
-                "--usd_path", usd_filepath,
-                "--resume",
-                "--headless",
-                "--info",
-            ]
         return [
-            sys.executable, str(cfg["play_scripts_root"] / "rsl_rl/play_Anymal.py"),
+            sys.executable, str(cfg["play_scripts_root"] / "random_joint_vel/play_Anymal.py"),
             "--task", args_cli.task,
             # "--bounding_radius", str(bounding_radius),  # replaced by OBB-based spawning
             "--num_envs", str(args_cli.num_envs),
@@ -979,7 +959,7 @@ def build_cmd(task, bounding_radius):
         ]
 
     if robot.lower() == "ridgeback_franka":
-        script = "random_joint_vel/play_RF.py" if args_cli.random_joints else "rl_games/play_RF.py"
+        script = "random_joint_vel/play_RF.py"
         return [
             sys.executable, str(cfg["play_scripts_root"] / f"{script}"),
             "--num_envs", str(args_cli.num_envs),
@@ -990,10 +970,9 @@ def build_cmd(task, bounding_radius):
 
     if robot.lower() == "jackal_basic":
         # Skid-steer base with no arm: it makes contact by driving into the object, so there is
-        # no checkpoint or IK phase to configure. --random_joints picks independent random
-        # left/right wheel velocities instead of the pursuit controller (whose --standoff /
-        # --speed keep their defaults).
-        script = "random_joint_vel/play_Jackal.py" if args_cli.random_joints else "rl_games/play_Jackal.py"
+        # no checkpoint or IK phase to configure. The script drives independent random
+        # left/right wheel velocities.
+        script = "random_joint_vel/play_Jackal.py"
         return [
             sys.executable, str(cfg["play_scripts_root"] / f"{script}"),
             "--num_envs", str(args_cli.num_envs),
@@ -1004,8 +983,7 @@ def build_cmd(task, bounding_radius):
 
     if robot.lower() == "h1":
         if args_cli.locomotion:
-            # Pre-trained RSL-RL walking policy (same exported actor the rl_games script's WALK
-            # phase uses), free-floating pelvis, object spawned dead ahead with
+            # Pre-trained RSL-RL walking policy, free-floating pelvis, object spawned dead ahead with
             # --extra_spawn_distance of walking room. No IK phase, so no --leg_switch_pct.
             return [
                 sys.executable, str(cfg["play_scripts_root"] / "locomotion/play_H1.py"),
@@ -1014,23 +992,13 @@ def build_cmd(task, bounding_radius):
                 "--usd_path", usd_filepath,
                 "--headless",
             ]
-        if args_cli.random_joints:
-            # Independent per-joint random velocity targets, no IK/walking policy. Its CLI
-            # doesn't have --leg_switch_pct (that's an IK-policy leg/arm phase-switch knob).
-            return [
-                sys.executable, str(cfg["play_scripts_root"] / "random_joint_vel/play_H1_IKPO.py"),
-                "--num_envs", str(args_cli.num_envs),
-                "--contacts_to_generate", str(int(task['needed'])),
-                "--usd_path", usd_filepath,
-                "--headless",
-            ]
+        # Independent per-joint random velocity targets, no IK/walking policy.
         return [
-            sys.executable, str(cfg["play_scripts_root"] / "rl_games/play_H1_IKPO.py"),
+            sys.executable, str(cfg["play_scripts_root"] / "random_joint_vel/play_H1_IKPO.py"),
             "--num_envs", str(args_cli.num_envs),
             "--contacts_to_generate", str(int(task['needed'])),
             "--usd_path", usd_filepath,
             "--headless",
-            "--leg_switch_pct=50",
         ]
 
     return None

@@ -315,7 +315,7 @@ def merge_contact_sensors(robot_contacts: list,
 # ── locomotion-gather-mode body-part restriction ────────────────────────────────
 # Some objects have EXTRA contacts for anymal_c and h1 gathered with the robot
 # just walking around/into the object (gather_mode == "locomotion", as opposed
-# to "random_joint_vel" / "policy" runs that deliberately exercise every joint).
+# to "random_joint_vel" runs that deliberately exercise every joint).
 # During locomotion an incidental touch from a non-locomotion body part (an arm
 # swinging, say) isn't meaningful affordance data, so affordance_model/config.json
 # 's data_loader.args.locomotion_bodyparts lets you restrict, PER ROBOT, which

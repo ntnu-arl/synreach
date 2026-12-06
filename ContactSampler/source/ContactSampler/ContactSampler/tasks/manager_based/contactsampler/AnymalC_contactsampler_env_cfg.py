@@ -6,7 +6,7 @@
 """
 Command to run play mode and gather contacts:
 
-python scripts/rsl_rl/play_Anymal.py --resume --num_envs=64 --headless --task=Isaac-AnymalC-ContactSampler-Play-v0 --contacts_to_generate=5000
+python scripts/random_joint_vel/play_Anymal.py --resume --num_envs=64 --headless --task=Isaac-AnymalC-ContactSampler-Play-v0 --contacts_to_generate=5000
 """
 
 import sys as _sys, pathlib as _pl

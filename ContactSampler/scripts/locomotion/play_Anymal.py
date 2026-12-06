@@ -20,7 +20,7 @@ facing spawn made ~85% of ANYmal contacts front-leg touches).
 This is the "locomotion" gather mode: every contact logged here is stamped
 gather_mode="locomotion" (see ContactLogger below), which is what
 pipeline/contact_loop.py's --locomotion pool counts/limits against in metadata.csv --
-kept separate from the "random_joint_vel" and "policy" pools.
+kept separate from the "random_joint_vel" pool.
 
 Spawning: identical to scripts/random_joint_vel/play_Anymal.py -- the robot's own
 OBB is the MINIMUM clearance and its empirical kinematic FOOT-reach envelope (see
@@ -154,7 +154,7 @@ from source.ContactSampler.ContactSampler.tasks.manager_based.contactsampler.Any
 )
 
 # ──────────────────────────────────────────────────────────────────────────────
-# OBB helpers (shared logic with play_RF.py / scripts/rsl_rl/play_Anymal.py)
+# OBB helpers (shared logic with scripts/random_joint_vel/play_Anymal.py)
 # ──────────────────────────────────────────────────────────────────────────────
 
 def generate_touching_poses(env, obb_robot, obb_object, num_poses, gap: float = 0.0,

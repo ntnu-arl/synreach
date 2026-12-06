@@ -247,7 +247,7 @@ class RandomJointVelActionsCfg:
 
 
 # ──────────────────────────────────────────────────────────────────────────────
-# OBB helpers (shared logic with play_RF.py / scripts/rsl_rl/play_Anymal.py)
+# OBB helpers (shared logic with play_RF.py)
 # ──────────────────────────────────────────────────────────────────────────────
 
 def generate_touching_poses(env, obb_robot, obb_object, num_poses, gap: float = 0.0,

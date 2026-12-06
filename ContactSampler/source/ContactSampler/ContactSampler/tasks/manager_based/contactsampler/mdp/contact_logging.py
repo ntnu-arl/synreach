@@ -71,7 +71,7 @@ class ContactLogger:
                 logged normally, matching prior behavior for existing callers. Callers whose
                 spawn poses are chosen independently of the object (e.g. random-joint scripts)
                 should pass a small positive value; callers that only ever reach the object via
-                deliberate motion (e.g. IK-goal-directed scripts) can safely leave this at 0.
+                deliberate motion (e.g. goal-directed scripts) can safely leave this at 0.
             print_multi_contacts: Print a debug block every time a sensor prim touches the filter
                 object at MORE THAN ONE point in the same frame. The sensor's ``contact_pos_w``
                 (and therefore everything that gets logged) is the AVERAGE of those points, which
@@ -141,8 +141,8 @@ class ContactLogger:
         self.sensor_names = [f"objsensor_{part}" for part in self.part_names]
 
         # Which sensors currently count towards contact detection/logging. All enabled by
-        # default; callers can narrow this at runtime (e.g. play_H1_IKPO.py excludes leg
-        # sensors during its hands-only IK phase) via set_active_sensors()/set_sensors_enabled().
+        # default; callers can narrow this at runtime (e.g. to exclude leg
+        # sensors) via set_active_sensors()/set_sensors_enabled().
         # Legs stay fully simulated throughout — only the logger's bookkeeping ignores them.
         self.active_sensor_mask = torch.ones(len(self.sensor_names), dtype=torch.bool)
 
@@ -249,9 +249,8 @@ class ContactLogger:
 
         Disabled sensors' contact data is still read from PhysX every step (harmless), but is
         excluded from ``has_contact_now``/``has_contact_old`` and therefore never triggers a
-        termination or a logged touch. Used by callers such as play_H1_IKPO.py to make legs
-        "invisible" to contact logging during a hands-only IK phase, while leaving the legs
-        physically simulated (bent, static, pinned pelvis) the whole time.
+        termination or a logged touch. Lets callers make e.g. legs "invisible" to contact
+        logging while leaving them physically simulated.
         """
         for part in part_names:
             sensor_name = f"objsensor_{part}"

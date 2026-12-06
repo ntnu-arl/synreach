@@ -4,8 +4,7 @@
 
 """
 Play H1 with OBB-based spawning, driving the robot with the pre-trained RSL-RL WALKING
-policy (the same exported JIT actor scripts/rl_games/play_H1_IKPO.py uses for its WALK
-phase) instead of random per-joint velocity targets or cuRobo arm IK. The pelvis is
+policy (an exported JIT actor) instead of random per-joint velocity targets or cuRobo arm IK. The pelvis is
 free-floating, the object spawns a short walk ahead, and a fixed forward velocity command
 drives the policy until the robot makes contact (or the episode times out / it falls over),
 at which point that env respawns with a fresh object pose.
@@ -13,7 +12,7 @@ at which point that env respawns with a fresh object pose.
 This is the "locomotion" gather mode: every contact logged here is stamped
 gather_mode="locomotion" (see ContactLogger below), which is what pipeline/contact_loop.py's
 --locomotion pool counts/limits against in metadata.csv -- kept separate from the
-"random_joint_vel", "walk"/"ik" and "policy" pools.
+"random_joint_vel" pool.
 
 Spawning: the same OBB touching-pose math as scripts/random_joint_vel/play_H1_IKPO.py --
 uniform by arc length along the Minkowski-sum boundary, extra clearance capped per-direction
@@ -96,8 +95,7 @@ parser.add_argument(
     "--walk_policy_path",
     type=str,
     default=str(cfg["h1_policy"]),
-    help="Path to the exported JIT walking policy (policy.pt) -- same default as "
-         "scripts/rl_games/play_H1_IKPO.py's WALK phase.",
+    help="Path to the exported JIT walking policy (policy.pt).",
 )
 parser.add_argument("--walk_lin_vel_x", type=float, default=0.6,
                     help="Forward velocity command (m/s) for the walking policy. The object always spawns dead "
@@ -157,7 +155,7 @@ from source.ContactSampler.ContactSampler.tasks.manager_based.contactsampler.H1_
 )
 
 # ──────────────────────────────────────────────────────────────────────────────
-# OBB helpers (trimmed from play_H1_IKPO.py: no limb/side/front-cone restriction — every
+# OBB helpers (no limb/side/front-cone restriction — every
 # reset samples uniformly over the whole touching boundary, since all 19 joints move
 # randomly and there's no separate walk-forward / arm-reach phase to bias placement for)
 # ──────────────────────────────────────────────────────────────────────────────
@@ -607,8 +605,7 @@ def main():
         print(f"[INFO] --record: defaulting --usd_path to {args_cli.usd_path}")
 
     # The walking policy (RSL-RL H1VelObject) was trained at sim.dt=0.005, decimation=4
-    # (50 Hz control). Match that here so the locomotion gait behaves as trained — same
-    # override scripts/rl_games/play_H1_IKPO.py makes for its WALK phase.
+    # (50 Hz control). Match that here so the locomotion gait behaves as trained.
     env_cfg.sim.dt = 0.005
     env_cfg.decimation = 4
     env_cfg.sim.render_interval = env_cfg.decimation

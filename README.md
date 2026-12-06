@@ -25,7 +25,7 @@ Contacts, objects and generated datasets are **not** in this repo. Everything ne
 | `assets/policies/` | Pretrained locomotion policies (ANYmal C RSL-RL checkpoint, H1 exported policy) |
 | `curobo_content/` + `scripts/install_curobo_content.py` | Custom cuRobo H1 limb IK configs and URDF |
 
-Play-script variants, selected by `contact_loop.py` flags: `scripts/rl_games/` (IK/pursuit-driven, default for H1/RF/Jackal), `scripts/random_joint_vel/` (`--random_joints`), `scripts/locomotion/` (`--locomotion`, ANYmal C and H1), `scripts/rsl_rl/` (ANYmal C navigation policy).
+Play-script variants, selected by `contact_loop.py`: `scripts/random_joint_vel/` (default) and `scripts/locomotion/` (`--locomotion`, ANYmal C and H1).
 
 ## Project config
 
@@ -47,7 +47,7 @@ Use Isaac Lab's Python (`isaaclab.sh -p`) for anything that starts the simulator
 ```bash
 # 1. gather contacts -> contact_data/
 python pipeline/contact_loop.py --headless --robot_name h1 --object_class chair --contacts_to_generate 100000
-python pipeline/contact_loop.py --headless --robot_name Anymal_C --random_joints --num_workers 2 --gpus 0,1
+python pipeline/contact_loop.py --headless --robot_name Anymal_C --num_workers 2 --gpus 0,1
 
 # 2. build the dataset -> dataset/
 python pipeline/generate_dataset.py --robot h1 --skip_existing --num_workers 4

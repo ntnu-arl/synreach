@@ -5,8 +5,7 @@
 
 """Script to gather contacts with the Ridgeback+Franka mobile manipulator, driving the arm
 through a sequence of TRULY RANDOM joint configurations instead of aiming (via IK) at any
-particular end-effector position -- see play_RF.py for the goal-directed version this was forked
-from.
+particular end-effector position.
 
 Unlike the legged robots' random_joint_vel/ scripts (Anymal, H1), which drive every joint with an
 independent random *velocity* target and get away with it because the robot's own mechanical

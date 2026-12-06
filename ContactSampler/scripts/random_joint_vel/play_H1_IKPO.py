@@ -7,8 +7,7 @@
 Play H1 with OBB-based spawning very close to the object, driving every body joint (19
 total: legs, torso, arms — see ActionsCfg.body_joints in H1_contactsampler_env_cfg.py) with
 an independent random target velocity (clipped to that joint's actuator velocity limit)
-instead of the walking-policy + cuRobo-IK two-phase pipeline in the original
-play_H1_IKPO.py.
+instead of a walking-policy + cuRobo-IK two-phase pipeline.
 
 H1_ContactsamplerEnvCfg spawns the robot with a fixed pelvis by default; this script unfixes
 it (fix_root_link=False) and instead pins it kinematically every step to a pose sampled fresh
@@ -20,7 +19,7 @@ episode times out), then respawns with a fresh random object pose, crouch/tilt, 
 velocities.
 
 No gym task id / Hydra config resolution involved: H1_ContactsamplerEnvCfg is imported and
-instantiated directly, same as the original play_H1_IKPO.py already did.
+instantiated directly.
 
 Usage:
     python ContactSampler/scripts/random_joint_vel/play_H1_IKPO.py \
@@ -157,7 +156,7 @@ from source.ContactSampler.ContactSampler.tasks.manager_based.contactsampler.H1_
 
 
 # ──────────────────────────────────────────────────────────────────────────────
-# OBB helpers (trimmed from play_H1_IKPO.py: no limb/side/front-cone restriction — every
+# OBB helpers (no limb/side/front-cone restriction — every
 # reset samples uniformly over the whole touching boundary, since all 19 joints move
 # randomly and there's no separate walk-forward / arm-reach phase to bias placement for)
 # ──────────────────────────────────────────────────────────────────────────────
@@ -718,7 +717,7 @@ def solve_flat_foot_legs(root_z: torch.Tensor, pitch: torch.Tensor, hip_lim: tor
 
 def main():
     # No gym task id / Hydra config resolution — the env cfg is imported and instantiated
-    # directly (same as the original play_H1_IKPO.py already did).
+    # directly.
     env_cfg = H1_ContactsamplerEnvCfg()
     env_cfg.scene.num_envs = args_cli.num_envs if args_cli.num_envs is not None else env_cfg.scene.num_envs
     if args_cli.device is not None:
@@ -751,8 +750,7 @@ def main():
     # from init_state, so reset_to() writes to it would just get pulled straight back every
     # physics step. Unfix it here and instead hold it in place manually every step below
     # (write_root_pose_to_sim + zero root velocity to the per-episode sampled crouch/tilt
-    # pose) — the same "kinematic pin" trick the original play_H1_IKPO.py used for its IK
-    # phase, just re-asserting a *sampled* pose each episode instead of always the default one.
+    # pose) — a "kinematic pin" that re-asserts a *sampled* pose each episode.
     env_cfg.scene.robot.spawn.articulation_props.fix_root_link = False
 
     # Cap actuator strength: H1_CFG's effort_limit_sim (legs/arms 300 N*m, feet 100 N*m) is
@@ -782,7 +780,7 @@ def main():
     obj_obb = get_usd_local_obb(usd_for_obb)
     # H1's own footprint OBB, from a local collected copy of the robot USD (not the Nucleus
     # reference) so this doesn't need network access. Elbow links are excluded: their resting
-    # position would otherwise skew the AABB (same reasoning as the original IKPO script).
+    # position would otherwise skew the AABB.
     robot_obb = get_usd_local_obb(
         usd_path=str(cfg["robots_root"] / "Collected_h1/h1.usd"),
         ignore_prim=["/h1/left_elbow_link", "/h1/right_elbow_link"],
