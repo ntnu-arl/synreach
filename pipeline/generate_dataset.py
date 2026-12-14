@@ -72,8 +72,25 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from objects.obj_database import ObjectDatabase
 
+# Contact files may be raw pickles (*_contacts.pkl) or compressed (*_contacts.cpkl,
+# see scripts/decompress_dataset.py); load_contacts reads both and returns the
+# same list of dicts.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+from decompress_dataset import load_contacts, ObjectLookup  # noqa: E402
+
+CONTACT_FILE_RE = re.compile(r"_(\d+)_contacts\.c?pkl$")
+
 # ── config ─────────────────────────────────────────────────────────────────────
 database = ObjectDatabase(cfg["obj_db_path"])
+_contact_lookup = None
+
+
+def _load_contact_file(fpath: str) -> list:
+    """Contacts of one *_contacts.pkl / *_contacts.cpkl file, as a list of dicts."""
+    global _contact_lookup
+    if fpath.endswith(".cpkl") and _contact_lookup is None:
+        _contact_lookup = ObjectLookup(cfg["obj_db_path"])
+    return load_contacts(fpath, _contact_lookup)
 contact_data_base_dir = cfg["contact_data_root"]
 
 # Where the sampled mesh point clouds are cached.  The cache is content-addressed
@@ -522,7 +539,7 @@ def usd_to_open3d(usd_file_path):
 
 
 def get_contact_points(usd_name: str) -> dict:
-    """Load all *_contacts.pkl for usd_name, skip zero-force entries."""
+    """Load all *_contacts.pkl / *_contacts.cpkl for usd_name, skip zero-force entries."""
     base    = contact_data_base_dir
     usd_dir = os.path.join(base, usd_name)
     if not os.path.isdir(usd_dir):
@@ -537,12 +554,11 @@ def get_contact_points(usd_name: str) -> dict:
             if "camera_touchframe" in root:
                 continue
             for fname in files:
-                if not fname.endswith(".pkl"):
+                if not fname.endswith((".pkl", ".cpkl")):
                     continue
                 fpath = os.path.join(root, fname)
                 try:
-                    with open(fpath, "rb") as fh:
-                        data = pickle.load(fh)
+                    data = _load_contact_file(fpath)
                     items = data if isinstance(data, list) else [data]
                     for item in items:
                         nf = item.get("net_forces_w")
@@ -1246,7 +1262,7 @@ def generate_dataset(args):
                 if "camera_touchframe" in root:
                     continue
                 for fname in files:
-                    m = re.search(r"_(\d+)_contacts\.pkl$", fname)
+                    m = CONTACT_FILE_RE.search(fname)
                     if m:
                         total += int(m.group(1))
             overview[usd][robot] = total
