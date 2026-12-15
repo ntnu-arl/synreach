@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SynREACH: Embodiment-Conditioned Motion-Inducing Contactability</title>
+  <meta
+    name="description"
+    content="SynREACH: A Synthetic Dataset and Benchmark for Embodiment-Conditioned Motion-Inducing Contactability across morphologically diverse robots."
+  />
+
+  <!-- Inline SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%23578bff'/%3E%3Ccircle cx='21' cy='11' r='4' fill='%23dc267f'/%3E%3Ccircle cx='11' cy='21' r='4' fill='%23ffb000'/%3E%3Ccircle cx='21' cy='21' r='4' fill='%23fe6100'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts (gracefully falls back to system fonts offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ====================================================================
+       Sticky Top Navigation
+       ==================================================================== -->
+  <nav class="site-nav" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="brand-dots" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        SynREACH
+      </a>
+      <div class="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#video">Video</a>
+        <a href="#dataset">Dataset</a>
+        <a href="#benchmark">Benchmark</a>
+        <a href="#bibtex">BibTeX</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====================================================================
+       Hero Section & Resource Buttons
+       ==================================================================== -->
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="hero-header">
+        <h1 class="paper-title">
+          <span class="title-brand">SynREACH:</span> A Synthetic Dataset and Benchmark for Embodiment-Conditioned Motion-Inducing Contactability
+        </h1>
+
+        <!-- ==============================================================
+             AUTHORS & AFFILIATIONS
+             (For double-blind review, replace with Anonymous Authors)
+             ============================================================== -->
+        <div class="authors">
+          <span class="author-item"><a href="#">Chiel de Dood</a></span>
+          <span class="author-item"><a href="#">Albert Gassol Puigjaner</a></span>
+          <span class="author-item"><a href="#">Kostas Alexis</a></span>
+        </div>
+        <p class="affiliations">
+          Autonomous Robots Lab, Norwegian University of Science and Technology (NTNU), Trondheim, Norway
+        </p>
+
+        <!-- ==============================================================
+             ACTION BUTTONS — TODO: Fill in your URLs in the href="" below
+             ============================================================== -->
+        <div class="action-buttons">
+          <!-- TODO: Replace "#" with your Paper PDF / arXiv link -->
+          <a href="#" class="action-btn btn-primary" target="_blank" rel="noopener">
+            <!-- PDF Document Icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <line x1="10" y1="9" x2="8" y2="9"></line>
+            </svg>
+            <span>Paper (PDF)</span>
+          </a>
+
+          <!-- TODO: Replace "#" with your GitHub repository URL -->
+          <a href="https://github.com/ntnu-arl/synreach/tree/main" class="action-btn" target="_blank" rel="noopener">
+            <!-- GitHub Icon -->
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0.3C5.37 0.3 0 5.67 0 12.3c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.3 24 5.67 18.63 0.3 12 0.3z"></path>
+            </svg>
+            <span>Code</span>
+          </a>
+
+          <!-- TODO: Keep "#video" to scroll to the embedded player below, or replace with external YouTube URL -->
+          <a href="#video" class="action-btn">
+            <!-- Video / Play Icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"></polygon>
+            </svg>
+            <span>Video</span>
+          </a>
+
+          <!-- TODO: Replace "#" with your Dataset URL (e.g., Hugging Face / Zenodo) -->
+          <a href="https://huggingface.co/datasets/ntnu-arl/synreach/tree/main" class="action-btn" target="_blank" rel="noopener">
+            <!-- Dataset / Database Icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+            <span>Dataset</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Teaser Figure -->
+      <div class="teaser-card">
+        <div class="teaser-img-wrap">
+          <img
+            src="assets/figures/robots_main.png"
+            alt="SynREACH four robot embodiments—ANYmal-C, Unitree H1, Clearpath Jackal, and Ridgeback-Franka—surrounding an armchair annotated with color-coded body-part contact points"
+            class="zoomable"
+          />
+        </div>
+        <p class="teaser-caption">
+          <strong>Embodiment-Conditioned Motion-Inducing Contactability.</strong>
+          <strong>SynREACH</strong> captures physics-grounded, motion-inducing contact data across four robots with distinct morphologies—<strong>ANYmal-C</strong> (quadruped), <strong>Unitree H1</strong> (humanoid), <strong>Clearpath Jackal</strong> (wheeled rover), and <strong>Ridgeback-Franka</strong> (mobile manipulator)—recording which robot body parts can physically contact an object and how those contacts translate and rotate it.
+        </p>
+      </div>
+
+      <!-- Key Dataset Numbers -->
+      <div class="stats-grid" aria-label="SynREACH Dataset Highlights">
+        <div class="stat-card">
+          <div class="stat-value">4</div>
+          <div class="stat-label">Robot Embodiments</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">386</div>
+          <div class="stat-label">3D Objects Across 6 Categories</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">1,540</div>
+          <div class="stat-label">Object–Embodiment Samples</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">12</div>
+          <div class="stat-label">Shared Body-Part Classes</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================================================================
+         Abstract Section
+         ================================================================== -->
+    <section class="section" id="abstract">
+      <div class="container-narrow">
+        <div class="section-header centered">
+          <h2 class="section-title">Abstract</h2>
+        </div>
+
+        <div class="abstract-card">
+          <p class="abstract-text">
+            The regions of an object that a robot can physically interact with in order to induce motion depend on the robot's morphology, kinematics and configuration. However, existing 3D affordance datasets describe object interaction regions without considering embodiment-specific differences. To overcome this limitation, we introduce <strong>SynREACH</strong>, a synthetic dataset for embodiment-conditioned motion-inducing contactability of objects, generated through large-scale robot-object contact simulations in Isaac Sim and Isaac Lab. SynREACH records interactions between 385 objects and four different robot embodiments: ANYmal-C, Ridgeback-Franka, Unitree H1 and Clearpath Jackal. The dataset associates object surface contacts that induce motion with the robot body parts that generated them, and includes robot and object states to compute the induced object motion. Additionally, we process the raw contact data to provide per-point labels indicating which robot body part can contact them and the resulting object translation and rotation directions. Finally, we introduce a benchmark for predicting these embodiment-conditioned motion-inducing contact maps from object geometry and robot embodiment, comparing multiple architectures and embodiment representations. Across the benchmark, the models achieve up to 0.650 mask IoU and 0.710 body-part classification accuracy, showing that embodiment-conditioned motion-inducing contactability can be learned from synthetic interaction data.
+          </p>
+
+          <div class="contributions-grid">
+            <div class="contrib-box">
+              <h3 class="contrib-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                Synthetic Interaction Dataset
+              </h3>
+              <p>
+                Releases both dense raw contact logs (50k–100k contacts per pair with pre/post-contact states and forces) and processed object surface point clouds with body-part masks and motion vector fields.
+              </p>
+            </div>
+            <div class="contrib-box">
+              <h3 class="contrib-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+                Embodiment-Conditioned Benchmark
+              </h3>
+              <p>
+                Evaluates multi-task 3D point cloud baselines conditioned on natural-language robot descriptions, learned embodiment IDs, or kinematic URDF structures via MetaMorph &amp; FiLM.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Video Section
+         ================================================================== -->
+    <section class="section section-alt" id="video">
+      <div class="container-narrow">
+        <div class="section-header centered">
+          <h2 class="section-title">Project Video</h2>
+        </div>
+
+        <div class="video-frame">
+          <!-- ============================================================
+               OPTION A (Local MP4): Place your video at webpage/assets/video.mp4
+               The placeholder overlay automatically hides once video.mp4 loads.
+               ============================================================ -->
+          <video
+            id="project-video"
+            playsinline
+            preload="auto"
+          >
+            <!-- TODO: Place video.mp4 in webpage/assets/ or update src below -->
+            <source src="assets/video.mp4#t=0.001" type="video/mp4" />
+          </video>
+
+          <button
+            type="button"
+            class="video-play-btn"
+            id="video-play-btn"
+            aria-label="Play project video"
+          >
+            <span class="video-play-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="8 5 19 12 8 19 8 5"></polygon>
+              </svg>
+            </span>
+          </button>
+
+          <!-- ============================================================
+               OPTION B (YouTube / Vimeo Embed): Uncomment the iframe below,
+               paste your embed URL, and remove the <video> + placeholder blocks.
+               ============================================================ -->
+          <!--
+          <iframe
+            src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
+            title="SynREACH Supplementary Video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+          -->
+
+          <div class="video-placeholder" id="video-placeholder">
+            <div class="video-placeholder-overlay">
+              <div class="play-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="8 5 19 12 8 19 8 5"></polygon>
+                </svg>
+              </div>
+              <h3>Supplementary Video Placeholder</h3>
+              <p>
+                Drop your video file at <code>webpage/assets/video.mp4</code> to play automatically, or uncomment the YouTube <code>&lt;iframe&gt;</code> embed in <code>index.html</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Dataset & Simulation Pipeline Section
+         ================================================================== -->
+    <section class="section" id="dataset">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Dataset Generation</span>
+          <h2 class="section-title">The SynREACH Dataset &amp; Pipeline</h2>
+          <p class="section-lead">
+            Rather than hand-labeling static geometry-only heatmaps, SynREACH grounds contactability in physical robot–object collisions across diverse morphologies.
+          </p>
+        </div>
+
+        <!-- 3-Step Pipeline Overview -->
+        <div class="pipeline-steps">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Kinematic-Envelope Spawning</h3>
+            <p>
+              Rigid USD objects (with tuned collision hulls, mass, and friction) are spawned inside each robot's top-down kinematic reach envelope without initial overlap, then actuated via random joint/wheel velocities and legged locomotion policies.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>5 Hz Contact &amp; State Logging</h3>
+            <p>
+              Per-link contact sensors collect 50k–100k raw contacts per robot–object pair, recording 3D contact coordinates, forces, contacting robot links, 10-step robot approach/aftermath states, and 5-step post-contact object poses and twists.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Surface &amp; Motion Aggregation</h3>
+            <p>
+              Contacts inducing &ge; 1 cm displacement are filtered, mapped onto Poisson-disk sampled surface point clouds with hidden-point removal, propagated within 30&deg; normal agreement, and smoothed via an edge-preserving bilateral filter.
+            </p>
+          </div>
+        </div>
+
+        <!-- Two-Column Figures: Raw Contacts vs. Kinematic Reach + Object Categories -->
+        <div class="two-col-grid">
+          <figure class="figure-card">
+            <img
+              src="assets/figures/contact_viz.png"
+              alt="Raw contact points of ANYmal-C, Ridgeback-Franka, Unitree H1, and Clearpath Jackal on a bedside table, chair, and floor lamp"
+              class="zoomable"
+            />
+            <figcaption class="figure-caption">
+              <span class="zoom-hint">Click image to zoom</span>
+              <strong>Raw Contacts Across Morphologies.</strong>
+              <br/>Raw contact clouds reveal pronounced embodiment differences on identical objects: Clearpath Jackal only contacts low base structures, ANYmal-C reaches mid-height surfaces with its legs and torso, while Ridgeback-Franka and Unitree H1 reach upper chair backs and lampshades.
+            </figcaption>
+          </figure>
+
+          <div class="stack-col">
+            <figure class="figure-card">
+              <img
+                src="assets/figures/kinematic_reach.png"
+                alt="Top-down kinematic reach envelope and spawn area for ANYmal-C and Unitree H1"
+                class="zoomable"
+              />
+              <figcaption class="figure-caption">
+                <span class="zoom-hint">Click image to zoom</span>
+                <strong>Kinematic Reach Envelope Spawning.</strong>
+                For articulated robots, valid joint configurations define a top-down kinematic reach envelope (pink boundary) outside the robot bounding box to sample reachable, collision-free object poses.
+              </figcaption>
+            </figure>
+
+            <figure class="figure-card">
+              <img
+                src="assets/figures/subcategory_bar.png"
+                alt="Bar chart showing object counts across 19 subcategories in SynREACH"
+                class="zoomable"
+              />
+              <figcaption class="figure-caption">
+                <span class="zoom-hint">Click image to zoom</span>
+                <strong>Object Diversity.</strong>
+                <br/>Distribution of the 385 rigid objects across subcategories spanning furniture, lamps, sculptures, kitchen appliances, tableware, and tools.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Full-Width Processed Dataset Annotations Figure -->
+        <figure class="figure-card">
+          <img
+            src="assets/figures/annotations_fig.png"
+            alt="Processed SynREACH surface annotations showing raw contacts, per-body-part motion-inducing contact masks, translation directions, and rotation-axis directions"
+            class="zoomable"
+          />
+          <figcaption class="figure-caption">
+            <span class="zoom-hint">Click image to zoom</span>
+            <strong>Processed Point Cloud Annotations.</strong>
+            <br/>From raw simulated contacts, SynREACH constructs spatially coherent per-body-part motion-inducing contact masks <em>&#x2133;</em>, unit object translation directions <em>&Delta;</em><strong>t</strong> (blue arrows), and unit rotation-axis directions <strong>a</strong> (red arrows).
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Benchmark & Experimental Results Section
+         ================================================================== -->
+    <section class="section section-alt" id="benchmark">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Experimental Benchmark</span>
+          <h2 class="section-title">Predicting Embodiment-Conditioned Contactability</h2>
+          <p class="section-lead">
+            Given a unit-sphere normalized object point cloud, metric scale <em>s</em>, and robot embodiment representation <em>&#x1D49F;</em>, models jointly predict per-part contact masks, dominant body-part labels, and induced 6-DoF motion directions.
+          </p>
+        </div>
+
+        <!-- Architecture Diagram + Baseline Descriptions -->
+        <div class="benchmark-split">
+          <figure class="figure-card">
+            <img
+              src="assets/figures/aff_model_architecture.png"
+              alt="Diagram of evaluated architectures: PointRefer-E, Text and Index PointNet++ models, and URDF MetaMorph-conditioned model"
+              class="zoomable"
+            />
+            <figcaption class="figure-caption">
+              <span class="zoom-hint">Click image to zoom</span>
+              <strong>Evaluated Baseline Architectures.</strong>
+              Comparison of <em>PointRefer-E</em>, our PointNet++ <em>Text</em> &amp; <em>Index</em> cross-attention models, and the kinematic <em>URDF</em> transformer model with FiLM-modulated motion heads.
+            </figcaption>
+          </figure>
+
+          <div class="baseline-cards">
+            <div class="baseline-item">
+              <h4>
+                <span>PointRefer-E (PR-E)</span>
+                <span class="baseline-tag">Language + AFM</span>
+              </h4>
+              <p>
+                Adapts PointRefer with a RoBERTa encoder over natural-language robot descriptions, replacing pooled task tokens with 12 learned body-part queries and adding classification and motion regression heads.
+              </p>
+            </div>
+
+            <div class="baseline-item">
+              <h4>
+                <span>Text Baseline</span>
+                <span class="baseline-tag">PointNet++ + RoBERTa</span>
+              </h4>
+              <p>
+                Encodes surface points and normals with scale injection at the bottleneck, fusing frozen RoBERTa tokens of the robot description via Cross-Attention before decoding masks, classes, and unit motion fields.
+              </p>
+            </div>
+
+            <div class="baseline-item">
+              <h4>
+                <span>Index Baseline</span>
+                <span class="baseline-tag">PointNet++ + Learned ID</span>
+              </h4>
+              <p>
+                Shares the PointNet++ cross-attention architecture of <em>Text</em>, conditioning on a learned per-embodiment embedding vector to isolate morphology identity on seen robots. Achieves the highest mask IoU and lowest angular errors.
+              </p>
+            </div>
+
+            <div class="baseline-item">
+              <h4>
+                <span>URDF Baseline</span>
+                <span class="baseline-tag">MetaMorph + FiLM</span>
+              </h4>
+              <p>
+                Encodes the robot's kinematic tree (links, parent joints, and link poses) with a MetaMorph-style transformer into per-link tokens, predicting link-level contact masks and FiLM-modulated motion vectors before pooling to shared classes.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quantitative Results Table -->
+        <div class="table-card">
+          <div class="table-card-header">
+            <h3>Quantitative Benchmark Results</h3>
+            <span>Evaluated on unseen test split (236 samples across 59 unseen objects)</span>
+          </div>
+
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>Baseline</th>
+                <th>Mask IoU &uarr;</th>
+                <th>FPR &darr;</th>
+                <th>Class Acc. &uarr;</th>
+                <th>Trans. Err. (&deg;) &darr;</th>
+                <th>Rot. Err. (&deg;) &darr;</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>PointRefer-E (PR-E)</strong></td>
+                <td>0.625</td>
+                <td>0.034</td>
+                <td class="best-val">0.710</td>
+                <td>28.37</td>
+                <td>43.52</td>
+              </tr>
+              <tr>
+                <td><strong>Text</strong> (RoBERTa Description)</td>
+                <td>0.625</td>
+                <td>0.035</td>
+                <td>0.636</td>
+                <td>25.12</td>
+                <td>43.50</td>
+              </tr>
+              <tr class="row-best">
+                <td><strong>Index</strong> (Learned Embodiment ID)</td>
+                <td class="best-val">0.650</td>
+                <td>0.028</td>
+                <td>0.657</td>
+                <td class="best-val">25.01</td>
+                <td class="best-val">42.28</td>
+              </tr>
+              <tr>
+                <td><strong>URDF</strong> (Kinematic Tree + FiLM)</td>
+                <td>0.612</td>
+                <td class="best-val">0.027</td>
+                <td>0.679</td>
+                <td>27.26</td>
+                <td>44.37</td>
+              </tr>
+              <tr class="row-ablation">
+                <td><em>Object Only (No Embodiment Conditioning)</em></td>
+                <td>0.539</td>
+                <td>0.190</td>
+                <td>0.241</td>
+                <td>26.64</td>
+                <td>43.43</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- <div class="ablation-callout">
+            <strong>Why Embodiment Conditioning Matters:</strong> Removing embodiment conditioning (<em>Object Only</em>) causes body-part masks from different robots to compete on the same geometry—increasing the false-positive rate nearly <strong>7&times;</strong> (0.027 &rarr; 0.190) and dropping dominant body-part accuracy from <strong>0.710</strong> to <strong>0.241</strong>.
+          </div> -->
+        </div>
+
+        <!-- Full-Width Qualitative Predictions Figure -->
+        <figure class="figure-card">
+          <img
+            src="assets/figures/qualitative_fig.png"
+            alt="Qualitative comparison between ground truth and Index baseline predictions for body-part class, contact mask, translation direction, and rotation axis on unseen statue and stool objects"
+            class="zoomable"
+          />
+          <figcaption class="figure-caption">
+            <span class="zoom-hint">Click image to zoom</span>
+            <strong>Qualitative Predictions on Unseen Objects.</strong>
+            <br/>Comparison of Ground Truth (GT) against our <em>Index</em> baseline across all four robot embodiments on unseen test geometries (Statue and Stool), showing dominant body-part class, per-part contactability mask, translation direction, and rotation axis. Class predictions stay consistent with each robot's valid anatomy (e.g., never predicting legged body parts for wheeled robots).
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         BibTeX Citation Section
+         ================================================================== -->
+    <section class="section" id="bibtex">
+      <div class="container-narrow">
+        <div class="section-header">
+          <h2 class="section-title">BibTeX</h2>
+        </div>
+
+        <div class="bibtex-wrap">
+          <button type="button" class="copy-btn" id="copy-bibtex-btn" aria-label="Copy BibTeX to clipboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copy-bibtex-label">Copy</span>
+          </button>
+          <!-- <pre id="bibtex-code">@misc{dedood2026synreach,
+  title     = {{SynREACH}: A Synthetic Dataset and Benchmark for Embodiment-Conditioned Motion-Inducing Contactability},
+  author    = {de Dood, Chiel and Gassol Puigjaner, Albert and Alexis, Kostas},
+  year      = {2026}
+}</pre> -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       Footer
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-logos" aria-label="Affiliated Institutions">
+        <img
+          src="assets/figures/NTNU_lgoo.svg"
+          alt="Norwegian University of Science and Technology (NTNU)"
+          class="footer-logo logo-ntnu"
+        />
+        <img
+          src="assets/figures/ARL_LOGO.png"
+          alt="Autonomous Robots Lab (ARL)"
+          class="footer-logo logo-arl"
+        />
+        <img
+          src="assets/figures/TUD_logo.svg"
+          alt="Delft University of Technology (TU Delft)"
+          class="footer-logo logo-tud"
+        />
+      </div>
+      <p class="footer-credit">
+        <strong>SynREACH</strong> &mdash; Autonomous Robots Lab, Norwegian University of Science and Technology (NTNU) &amp; Delft University of Technology
+      </p>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       Figure Lightbox Modal
+       ==================================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure view">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close enlarged figure">&times;</button>
+    <div class="lightbox-content" id="lightbox-content">
+      <img src="" alt="" id="lightbox-img" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Lightweight Page Interactivity (Video check, Copy BibTeX, Lightbox)
+       ==================================================================== -->
+  <script>
+    (function () {
+      // 1. Video placeholder handling: automatically reveal the HTML5 player
+      //    as soon as assets/video.mp4 is present and loadable.
+      var videoEl = document.getElementById('project-video');
+      var placeholderEl = document.getElementById('video-placeholder');
+      var playBtnEl = document.getElementById('video-play-btn');
+      if (videoEl && placeholderEl) {
+        var revealVideo = function () {
+          if (videoEl.readyState >= 1 && videoEl.videoWidth > 0) {
+            placeholderEl.style.display = 'none';
+            if (videoEl.parentElement) {
+              videoEl.parentElement.classList.add('has-video');
+            }
+          }
+        };
+        videoEl.addEventListener('loadedmetadata', revealVideo);
+        videoEl.addEventListener('canplay', revealVideo);
+        revealVideo();
+
+        var startVideo = function () {
+          if (videoEl.parentElement) {
+            videoEl.parentElement.classList.add('is-started');
+          }
+          videoEl.controls = true;
+          videoEl.play();
+        };
+
+        if (playBtnEl) {
+          playBtnEl.addEventListener('click', startVideo);
+        }
+        videoEl.addEventListener('play', function () {
+          if (videoEl.parentElement) {
+            videoEl.parentElement.classList.add('is-started');
+          }
+          videoEl.controls = true;
+        });
+      }
+
+      // 2. Copy BibTeX button
+      var copyBtn = document.getElementById('copy-bibtex-btn');
+      var copyLabel = document.getElementById('copy-bibtex-label');
+      var bibtexCode = document.getElementById('bibtex-code');
+      if (copyBtn && copyLabel && bibtexCode) {
+        copyBtn.addEventListener('click', function () {
+          var text = bibtexCode.textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copyLabel.textContent = 'Copied!';
+              setTimeout(function () {
+                copyLabel.textContent = 'Copy';
+              }, 2000);
+            });
+          } else {
+            var area = document.createElement('textarea');
+            area.value = text;
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand('copy');
+            document.body.removeChild(area);
+            copyLabel.textContent = 'Copied!';
+            setTimeout(function () {
+              copyLabel.textContent = 'Copy';
+            }, 2000);
+          }
+        });
+      }
+
+      // 3. Click-to-zoom Lightbox for figures
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxCaption = document.getElementById('lightbox-caption');
+      var lightboxClose = document.getElementById('lightbox-close');
+      var lightboxContent = document.getElementById('lightbox-content');
+
+      var closeLightbox = function () {
+        if (!lightbox) return;
+        lightbox.classList.remove('open');
+        lightboxImg.src = '';
+      };
+
+      document.querySelectorAll('img.zoomable').forEach(function (img) {
+        img.addEventListener('click', function () {
+          if (!lightbox || !lightboxImg) return;
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          var fig = img.closest('figure, .teaser-card');
+          var cap = fig ? fig.querySelector('figcaption, .teaser-caption') : null;
+          if (lightboxCaption) {
+            lightboxCaption.textContent = cap
+              ? cap.textContent.replace('Click image to zoom', '').trim()
+              : img.alt;
+          }
+          lightbox.classList.add('open');
+        });
+      });
+
+      if (lightbox) {
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      if (lightboxContent) {
+        lightboxContent.addEventListener('click', function (e) {
+          e.stopPropagation();
+        });
+      }
+      if (lightboxClose) {
+        lightboxClose.addEventListener('click', closeLightbox);
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>
