@@ -39,8 +39,7 @@ while the other three hold their spawn pose exactly. The object is only spawned 
 leg's own foot-reach envelope can touch its near surface, so episodes aren't wasted on objects
 on the far side of the robot. Contacts are tagged gather_mode="random_joint_vel_frozen_base_
 single_leg" -- parse them with parse_log.py --contact_data_root <dir> to keep them out of the
-dataset. With --record as well, the footage and the parsed contacts land together in the
-capture dir (contacts/<body_part>/ clips with --sort_by_contact, contact_pkls/ for the pkls).
+dataset.
 
 Episode length: an env that has not registered a SINGLE contact (its whole
 contact-position history still all-NaN, i.e. ContactLogger.step()'s
@@ -84,16 +83,8 @@ from pathlib import Path
 from isaaclab.app import AppLauncher
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
-# scripts/ itself, so `import matte_capture` resolves to the side-car next door rather than to
-# IsaacLab's own top-level `scripts` package, which is also on sys.path.
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-import matte_capture
 import object_lookup
-
-# Default subject for --record runs (the presentation/video object), used when no --usd_path
-# is given. Data-gathering runs are unaffected: without --record the env cfg's own default
-# object is still used.
-RECORD_DEFAULT_USD = str(cfg["objects_root"] / "Assets/ArchVis/Commercial/Seating/Rave.usd")
 
 parser = argparse.ArgumentParser(description="Play Anymal with OBB-based spawning and random joint velocities.")
 parser.add_argument("--video", action="store_true", default=False)
@@ -120,9 +111,7 @@ parser.add_argument("--debug_plot", type=str, default=None,
                          "before the sim loop starts. Defaults to '<usd stem>_reach_debug.jpg' next to the "
                          "object's USD file. Pass an empty string to skip saving it.")
 parser.add_argument("--env_spacing", type=float, default=None,
-                    help="Distance (m) between env origins in the cloned grid. Defaults to the env cfg's "
-                         "2.5 m, which is fine for data gathering but puts the neighbouring envs' objects "
-                         "in shot when filming -- --record raises it to 30 m unless overridden here.")
+                    help="Distance (m) between env origins in the cloned grid. Defaults to the env cfg's 2.5 m.")
 parser.add_argument("--hold_legs_prob", type=float, default=0.5,
                     help="Per-episode probability that 1, 2 or 3 legs (count uniform, legs chosen at random) "
                          "are HELD near their spawn joint angles instead of getting random joint velocities. "
@@ -136,9 +125,8 @@ parser.add_argument("--hold_legs_noise", type=float, default=None,
 parser.add_argument("--reanchor_targets", action="store_true", default=False,
                     help="Pre-2026-09-22 behaviour: re-anchor each step's joint target to the CURRENT joint "
                          "position (target = pos + vel*dt). That caps a blocked joint's tracking error at "
-                         "vel*dt, so a leg pressed against the object pushes weakly (and 5x weaker under "
-                         "--record's shorter step). Default instead accumulates the target, like "
-                         "play_H1_IKPO.py, so a blocked joint pushes up to the ANYdrive's 80 N*m.")
+                         "vel*dt, so a leg pressed against the object pushes weakly. Default instead accumulates "
+                         "the target, like play_H1_IKPO.py, so a blocked joint pushes up to the ANYdrive's 80 N*m.")
 parser.add_argument("--freeze_base", action="store_true", default=False,
                     help="Weld the robot base in place (fix_root_link) at --base_height instead of letting it "
                          "fall/tip. For visualization runs.")
@@ -153,10 +141,6 @@ parser.add_argument("--single_leg", type=str, default=None, choices=["LF", "RF",
                     help="Only this leg moves each episode ('random' = pick one per episode); the other three "
                          "are held. Overrides --hold_legs_prob. Object spawns are restricted to that leg's reach.")
 
-matte_capture.add_args(parser)
-# Real-time (RTX) rendering by default here; pass --cap_renderer pt for path-traced frames with alpha.
-parser.set_defaults(cap_renderer="rt")
-
 AppLauncher.add_app_launcher_args(parser)
 args_cli, hydra_args = parser.parse_known_args()
 
@@ -165,7 +149,7 @@ object_lookup.apply(args_cli)
 if args_cli.hold_legs_noise is None:
     args_cli.hold_legs_noise = 0.0 if args_cli.single_leg else 0.15
 
-if args_cli.video or args_cli.record:
+if args_cli.video:
     args_cli.enable_cameras = True
 
 sys.argv = [sys.argv[0]] + hydra_args
@@ -716,7 +700,7 @@ def _sample_leg_reachable(raw_env, robot_obb, obj_obb, spawn_gap, reach_angles, 
 
 
 def _apply_close_spawn(raw_env, reset_ids: torch.Tensor, obj_obb: dict, robot_obb: dict, spawn_gap: float,
-                        reach_angles: np.ndarray = None, reach_radii: np.ndarray = None, capture=None,
+                        reach_angles: np.ndarray = None, reach_radii: np.ndarray = None,
                         leg_reach_radii: np.ndarray = None, moving_leg: torch.Tensor = None,
                         frozen_z: torch.Tensor = None):
     """
@@ -743,19 +727,13 @@ def _apply_close_spawn(raw_env, reset_ids: torch.Tensor, obj_obb: dict, robot_ob
     num = len(reset_ids)
     device = raw_env.device
 
-    # Object pose relative to the robot rectangle sitting axis-aligned at the origin. With
-    # --record, spawns that would hide the robot behind the object from the camera are redrawn
-    # (robot at the origin of this frame).
-    def _sample(idx):
-        if moving_leg is not None:
-            return _sample_leg_reachable(raw_env, robot_obb, obj_obb, spawn_gap, reach_angles,
-                                         leg_reach_radii, moving_leg[reset_ids][idx])
-        return generate_touching_poses(raw_env, robot_obb, obj_obb, len(idx), gap=spawn_gap,
-                                       reach_angles=reach_angles, reach_radii=reach_radii)
-    if capture is not None:
-        spawn_poses = capture.sample_visible_spawns(_sample, num, torch.zeros(num, 2, device=device))
+    # Object pose relative to the robot rectangle sitting axis-aligned at the origin.
+    if moving_leg is not None:
+        spawn_poses = _sample_leg_reachable(raw_env, robot_obb, obj_obb, spawn_gap, reach_angles,
+                                            leg_reach_radii, moving_leg[reset_ids])
     else:
-        spawn_poses = _sample(torch.arange(num, device=device))
+        spawn_poses = generate_touching_poses(raw_env, robot_obb, obj_obb, num, gap=spawn_gap,
+                                              reach_angles=reach_angles, reach_radii=reach_radii)
 
     # ── Robot state: untouched defaults ──
     robot_state = raw_env.scene["robot"].data.default_root_state[reset_ids].clone()
@@ -882,34 +860,8 @@ def main():
         env_cfg.scene.robot.init_state.pos = (x, y, args_cli.base_height)
         print(f"[INFO] --freeze_base: root fixed at z={args_cli.base_height} m")
 
-    # Filming needs the envs far enough apart that no neighbouring env's object (or robot)
-    # drifts into shot. Spacing only moves the env origins; spawning is robot-local.
     if args_cli.env_spacing is not None:
         env_cfg.scene.env_spacing = args_cli.env_spacing
-    elif args_cli.record:
-        env_cfg.scene.env_spacing = 30.0
-        print(f"[INFO] --record: env_spacing raised to {env_cfg.scene.env_spacing} m so neighbouring "
-              f"envs stay out of frame (override with --env_spacing).")
-
-    # The navigation cfg steps at decimation = low-level decimation x 5 (0.1 s per env.step()),
-    # i.e. 10 Hz -- too coarse to film at 24 fps (MatteCapture can take at most one frame per
-    # step, so the footage would play back 2.4x too fast). Filming drops it to the low-level
-    # policy's own rate (sim.render_interval, 0.02 s). The joint targets advance by vel * dt
-    # per step, so commanded joint speeds are unchanged; only the target is updated more often.
-    if args_cli.record and env_cfg.decimation != env_cfg.sim.render_interval:
-        print(f"[INFO] --record: decimation {env_cfg.decimation} -> {env_cfg.sim.render_interval} "
-              f"(env step {env_cfg.decimation * env_cfg.sim.dt:.3f}s -> "
-              f"{env_cfg.sim.render_interval * env_cfg.sim.dt:.3f}s) so frames can land at --video_fps.")
-        env_cfg.decimation = env_cfg.sim.render_interval
-
-    # The navigation cfg's pose_command draws its goal arrow into the scene; it has no meaning
-    # here (no navigation) and would show up in the footage.
-    if args_cli.record:
-        env_cfg.commands.pose_command.debug_vis = False
-
-    if args_cli.record and args_cli.usd_path is None:
-        args_cli.usd_path = RECORD_DEFAULT_USD
-        print(f"[INFO] --record: defaulting --usd_path to {args_cli.usd_path}")
 
     # ── Object USD ──
     if args_cli.usd_path is not None:
@@ -1035,27 +987,16 @@ def main():
 
     # ── Initial OBB spawn + random joint velocities for all envs ──
     all_ids = torch.arange(env.num_envs, device=raw_env.device)
-    # ── Transparent-background capture rig (no-op without --record) ───────────
-    # Matte ground + per-env cameras parked in each env's OBJECT frame. Apart from redrawing
-    # spawns that would hide the robot behind the object, it leaves spawning, joint targets,
-    # contact logging and resets alone.
-    capture = matte_capture.MatteCapture(raw_env, args_cli, obj_obb, tag="anymal_random_joint_vel")
 
     # Held legs first: with --single_leg the spawn depends on which leg moves.
     _resample_held_legs(held_joint_mask, held_joint_offset, leg_joint_mask, all_ids,
                         args_cli.hold_legs_prob, args_cli.hold_legs_noise, moving_leg, args_cli.single_leg)
-    _apply_close_spawn(raw_env, all_ids, obj_obb, robot_obb, spawn_gap, reach_angles, reach_radii, capture,
+    _apply_close_spawn(raw_env, all_ids, obj_obb, robot_obb, spawn_gap, reach_angles, reach_radii,
                        leg_reach_radii, moving_leg if args_cli.single_leg else None, _resample_frozen(all_ids))
     _resample_joint_vel_targets(joint_vel_targets, vel_limits, all_ids)
     # Persistent position target, advanced by vel*dt every step (see the main loop). Every reset
     # writes default joint positions, so that's where each episode's target starts.
     joint_pos_target = default_joint_pos.clone()
-
-    # Objects are now at their first touching poses: frame them.
-    capture.place_cameras()
-    # Render settings get partially reset while the renderer initialises, so re-assert them
-    # once the first frames have been pumped.
-    capture.apply_render_settings()
 
     # ── Early respawn for envs that never touch anything ──
     # The env cfg's own time_out fires at episode_length_s (4s) regardless of what happened;
@@ -1089,12 +1030,9 @@ def main():
 
     print(f"[INFO] Simulation started — will run until {CONTACT_THRESHOLD} contacts.")
 
-    # Set once --max_frames worth of footage has been captured (never, without --record).
-    capture_done = False
-
     with tqdm(total=CONTACT_THRESHOLD, desc="Gathering Contacts", maxinterval=1.0) as pbar:
         while (simulation_app.is_running() and total_contacts < CONTACT_THRESHOLD
-               and corruption_watch.ok() and not capture_done):
+               and corruption_watch.ok()):
             start_time = time.time()
 
             with torch.inference_mode():
@@ -1104,11 +1042,7 @@ def main():
                 # envs_logged return here -- counting stays as it was, see ContactLogger.step())
                 # envs_with_no_contacts_ever[i] == True → no sensor on env i has seen a contact
                 # at all this episode (all-NaN contact history); gates the early respawn below.
-                envs_to_reset, envs_with_no_contacts_ever, envs_logged = contact_logger.step()
-
-                # Which body parts the logged contacts were made with (only needed to sort the
-                # capture into per-part clips). Read NOW, before reset_idx() wipes the history.
-                contact_parts = matte_capture.contact_parts_from_logger(capture, contact_logger, envs_logged)
+                envs_to_reset, envs_with_no_contacts_ever, _ = contact_logger.step()
 
                 contacts_this_step = int(envs_to_reset.sum().item())
                 if contacts_this_step > 0:
@@ -1127,11 +1061,9 @@ def main():
                 # velocity is commanded by advancing a PERSISTENT position target by vel * step_dt
                 # each step, clamped to the soft joint limits. It must accumulate rather than be
                 # re-anchored to the current joint pos (--reanchor_targets): re-anchoring caps the
-                # tracking error at vel*dt (<=0.75 rad at the 0.1 s step, 0.15 rad under --record),
-                # so a leg blocked by the object pushed with only a fraction of the ANYdrive's
-                # 80 N*m (measured: median peak contact force 57 N at 0.1 s, 10 N and no object
-                # motion under --record). Accumulated, a blocked joint's error keeps growing until
-                # the actuator's own effort clip caps the push. Same fix as play_H1_IKPO.py.
+                # tracking error at vel*dt, so a leg blocked by the object pushes with only a
+                # fraction of the ANYdrive's 80 N*m. Accumulated, a blocked joint's error keeps
+                # growing until the actuator's own effort clip caps the push.
                 if args_cli.reanchor_targets:
                     joint_pos_target = raw_env.scene["robot"].data.joint_pos + joint_vel_targets * dt
                 else:
@@ -1146,28 +1078,16 @@ def main():
                 if reset_mask.any():
                     ids = reset_mask.nonzero(as_tuple=True)[0]
                     total_episodes += len(ids)
-                    # File each ending episode's frames before the respawn: contact clips go to
-                    # contacts/<body_part>/, the rest are dropped (or kept with --keep_no_contact).
-                    if capture.enabled and capture.sort_by_contact:
-                        reasons = {i: ("no_contact_timeout" if bool(no_contact_timeout[i]) else "timeout")
-                                   for i in ids.tolist() if i not in contact_parts}
-                        capture.end_episodes(ids, contact_parts, reasons)
                     _resample_held_legs(held_joint_mask, held_joint_offset, leg_joint_mask, ids,
                                         args_cli.hold_legs_prob, args_cli.hold_legs_noise, moving_leg,
                                         args_cli.single_leg)
                     _apply_close_spawn(raw_env, ids, obj_obb, robot_obb, spawn_gap, reach_angles, reach_radii,
-                                       capture, leg_reach_radii, moving_leg if args_cli.single_leg else None,
+                                       leg_reach_radii, moving_leg if args_cli.single_leg else None,
                                        _resample_frozen(ids))
                     _resample_joint_vel_targets(joint_vel_targets, vel_limits, ids)
                     joint_pos_target[ids] = default_joint_pos[ids]
                     contact_logger.reset_idx(ids)
                     env_ticker[ids] = 0
-                    # Object teleported: re-park those envs' cameras in its new frame.
-                    capture.place_cameras(ids)
-
-                # Render + write this step's frames (on the capture cadence) AFTER any respawn,
-                # so a frame never shows a camera still aimed at the previous episode's pose.
-                capture_done = capture.maybe_capture()
 
             if args_cli.real_time:
                 sleep_time = dt - (time.time() - start_time)
@@ -1185,16 +1105,9 @@ def main():
 
     # Flush any contacts still sitting in the logger buffer
     contact_logger.flush()
-    capture.close()
     env.close()
 
     # ── Parse contact log ──
-    if args_cli.record and not args_cli.single_leg:
-        # A capture run films a hand-picked object; folding it into contact_data/ would skew the
-        # dataset's per-object sample. Skip the parse handoff entirely.
-        print("[INFO] --record: skipping the contact-log parse handoff (capture run, not a "
-              "data-gathering run).")
-        return
     log_dir = str(cfg["kit_log_dir"])
     try:
         # Ask Kit which log file THIS process is writing instead of scraping the shared log
@@ -1204,19 +1117,7 @@ def main():
         print(f"[INFO] Using log file: {log_file_path}")
         # Hand off to a background subprocess (see pipeline/contact_loop.py) instead of parsing
         # here, so the next simulation run can start without waiting on this log's parse.
-        staged = stage_log_for_background_parse(log_file_path, 0, args_cli.num_envs, num_episodes=total_episodes)
-        if args_cli.record:
-            # --record --single_leg: the contacts ARE the visualization, so parse them right here
-            # into the capture's own folder (next to contacts/<body_part>/ clips), never into the
-            # dataset's contact_data_root.
-            import subprocess
-            pkl_root = os.path.join(capture.out_dir, "contact_pkls")
-            parse_env = dict(os.environ, CUDA_VISIBLE_DEVICES="")
-            subprocess.run([sys.executable, os.path.join(os.path.dirname(mdp.__file__), "parse_log.py"),
-                            "--mode", "background_parse", "--log_file", staged,
-                            "--num_envs", str(args_cli.num_envs), "--num_episodes", str(total_episodes),
-                            "--contact_data_root", pkl_root], env=parse_env, check=False)
-            print(f"[INFO] --record --single_leg: contacts parsed into {pkl_root}", flush=True)
+        stage_log_for_background_parse(log_file_path, 0, args_cli.num_envs, num_episodes=total_episodes)
     except Exception as e:
         print(f"[ERROR] Could not locate log file in {log_dir}: {e}")
         raise

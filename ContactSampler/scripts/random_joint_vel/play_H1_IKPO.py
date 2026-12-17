@@ -49,16 +49,8 @@ from tqdm import tqdm
 from isaaclab.app import AppLauncher
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
-# scripts/ itself, so `import matte_capture` resolves to the side-car next door rather than to
-# IsaacLab's own top-level `scripts` package, which is also on sys.path.
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-import matte_capture
 import object_lookup
-
-# Default subject for --record runs (the presentation/video object), used when no --usd_path
-# is given. Data-gathering runs are unaffected: without --record the env cfg's own default
-# object is still used.
-RECORD_DEFAULT_USD = str(cfg["objects_root"] / "Assets/ArchVis/Commercial/Seating/Rave.usd")
 
 parser = argparse.ArgumentParser(description="Play H1 with OBB-based spawning and random joint velocities.")
 parser.add_argument("--video", action="store_true", default=False)
@@ -119,13 +111,7 @@ parser.add_argument("--stall_grace_s", type=float, default=0.1,
                          "of waiting out the full per-episode timeout.")
 
 parser.add_argument("--env_spacing", type=float, default=None,
-                    help="Distance (m) between env origins in the cloned grid. Defaults to the env cfg's "
-                         "3.0 m, which is fine for data gathering but puts the neighbouring envs' objects "
-                         "in shot when filming -- --record raises it to 30 m unless overridden here.")
-
-matte_capture.add_args(parser)
-# Real-time (RTX) rendering by default here; pass --cap_renderer pt for path-traced frames with alpha.
-parser.set_defaults(cap_renderer="rt")
+                    help="Distance (m) between env origins in the cloned grid. Defaults to the env cfg's 3.0 m.")
 
 AppLauncher.add_app_launcher_args(parser)
 args_cli, hydra_args = parser.parse_known_args()
@@ -133,7 +119,7 @@ args_cli, hydra_args = parser.parse_known_args()
 # --object NAME -> --usd_path, resolved before the app launches so a typo fails fast.
 object_lookup.apply(args_cli)
 
-if args_cli.video or args_cli.record:
+if args_cli.video:
     args_cli.enable_cameras = True
 
 sys.argv = [sys.argv[0]] + hydra_args
@@ -724,19 +710,8 @@ def main():
         env_cfg.sim.device = args_cli.device
     env_cfg.seed = random.randint(1, 1_000_000)
 
-    # Filming needs the envs far enough apart that no neighbouring env's object (or robot)
-    # drifts into shot; 3 m is well inside a 4 m camera pull-back. Spacing only moves the env
-    # origins, so the spawning maths below -- all of it robot-local -- is untouched.
     if args_cli.env_spacing is not None:
         env_cfg.scene.env_spacing = args_cli.env_spacing
-    elif args_cli.record:
-        env_cfg.scene.env_spacing = 30.0
-        print(f"[INFO] --record: env_spacing raised to {env_cfg.scene.env_spacing} m so neighbouring "
-              f"envs stay out of frame (override with --env_spacing).")
-
-    if args_cli.record and args_cli.usd_path is None:
-        args_cli.usd_path = RECORD_DEFAULT_USD
-        print(f"[INFO] --record: defaulting --usd_path to {args_cli.usd_path}")
 
     # H1_ContactsamplerEnvCfg disables self-collision by default. With every joint driven by
     # an independent random velocity target (rather than a coordinated walking/IK policy),
@@ -858,11 +833,6 @@ def main():
     if args_cli.spawn_area_jpg:
         save_spawn_area_jpg(env, robot_obb, obj_obb, spawn_gap, reach_angles, reach_radii, args_cli.spawn_area_jpg)
 
-    # ── Transparent-background capture rig (no-op without --record) ───────────
-    # Matte ground + per-env cameras parked in each env's OBJECT frame. Everything below --
-    # spawning, joint targets, contact logging, resets -- is unchanged by it.
-    capture = matte_capture.MatteCapture(env, args_cli, obj_obb, tag="h1_random_joint_vel")
-
     # H1_ContactsamplerEnvCfg is a ManagerBasedEnv (not RL): env.step() returns only
     # (obs, extras) — no reward/termination/done. spacing=0.1s (step_decimation=6 logged steps
     # of env.step_dt ~0.0167s each); history_length=5 slots -> 0.5s history window, matching
@@ -962,14 +932,9 @@ def main():
         # crouches (after any IK raise): 0 standing, --crouch_front_margin at crouch_depth.
         crouch_frac = ((-height_offset - pelvis_raise) / max(args_cli.crouch_depth, 1e-6)).clamp(0.0, 1.0)
         robot_front_x = leg_front_x + 0.01 + crouch_frac * args_cli.crouch_front_margin
-        # With --record, spawns that would hide the robot behind the object from the camera are
-        # redrawn (a plain single draw otherwise).
-        obj_reset_poses = capture.sample_visible_spawns(
-            lambda idx: generate_touching_poses(
-                env, robot_obb, obj_obb, len(idx), gap=spawn_gap, reach_angles=reach_angles,
-                reach_radii=reach_radii, robot_front_x=robot_front_x[idx],
-            ),
-            num, root_pose[:, :2],
+        obj_reset_poses = generate_touching_poses(
+            env, robot_obb, obj_obb, num, gap=spawn_gap, reach_angles=reach_angles,
+            reach_radii=reach_radii, robot_front_x=robot_front_x,
         )
 
         reset_state = {
@@ -1032,11 +997,6 @@ def main():
     _obj_poses = _apply_close_spawn(all_ids)
     _resample_joint_vel_targets(all_ids, _obj_poses)
     logger.reset_idx(all_ids)
-    # Objects are now at their first touching poses: frame them.
-    capture.place_cameras()
-    # Render settings get partially reset while the renderer initialises, so re-assert them
-    # once the first frames have been pumped.
-    capture.apply_render_settings()
 
     # Every env is already mid-episode-1 from the spawn above; each subsequent respawn (contact,
     # timeout, or stall) below starts a fresh one for that env. Logged to metadata.csv so a run's
@@ -1080,12 +1040,9 @@ def main():
 
     print(f"[INFO] Simulation started — will run until {CONTACT_THRESHOLD} contacts.")
 
-    # Set once --max_frames worth of footage has been captured (never, without --record).
-    capture_done = False
-
     with tqdm(total=CONTACT_THRESHOLD, desc="Gathering Contacts", maxinterval=1.0) as pbar:
         while (simulation_app.is_running() and total_contacts < CONTACT_THRESHOLD
-               and corruption_watch.ok() and not capture_done):
+               and corruption_watch.ok()):
             start_time = time.time()
 
             with torch.inference_mode():
@@ -1096,13 +1053,7 @@ def main():
                 # mid-contact (that gets handled by envs_to_reset itself instead).
                 # (this script never sets spawn_guard_steps, so envs_to_reset == the logger's new
                 # envs_logged return here -- counting stays as it was, see ContactLogger.step())
-                envs_to_reset, envs_with_no_contacts_ever, envs_logged = logger.step()
-
-                # Which body parts the logged contacts were made with (only needed to sort the
-                # capture into per-part clips). Read NOW: the touch sits in the oldest history
-                # slot, which the reset_idx() below wipes. Primary part = first touching sensor,
-                # the same rule ContactLogger uses to name the CONTACTLOG entry.
-                contact_parts = matte_capture.contact_parts_from_logger(capture, logger, envs_logged)
+                envs_to_reset, envs_with_no_contacts_ever, _ = logger.step()
 
                 contacts_this_step = int(envs_to_reset.sum().item())
                 if contacts_this_step > 0:
@@ -1155,25 +1106,12 @@ def main():
                 if reset_mask.any():
                     ids = reset_mask.nonzero(as_tuple=True)[0]
                     total_episodes += len(ids)
-                    # File each ending episode's frames before the respawn: contact clips go to
-                    # contacts/<body_part>/, the rest are dropped (or kept with --keep_no_contact).
-                    if capture.enabled and capture.sort_by_contact:
-                        reasons = {i: ("stall" if bool(stalled[i]) else "timeout" if bool(timed_out[i]) else "other")
-                                   for i in ids.tolist() if i not in contact_parts}
-                        capture.end_episodes(ids, contact_parts, reasons)
                     obj_poses = _apply_close_spawn(ids)
                     _resample_joint_vel_targets(ids, obj_poses)
                     logger.reset_idx(ids)
                     env_ticker[ids] = 0
                     no_movement_ticker[ids] = 0
                     ref_tip_pos[ids] = env.scene["robot"].data.body_pos_w[ids][:, tip_idx, :]
-                    # Object teleported: re-park those envs' cameras in its new frame, so the
-                    # shot stays identical across envs and episodes.
-                    capture.place_cameras(ids)
-
-                # Render + write this step's frames (on the capture cadence) AFTER any respawn,
-                # so a frame never shows a camera still aimed at the previous episode's pose.
-                capture_done = capture.maybe_capture()
 
             if args_cli.real_time:
                 sleep_time = dt - (time.time() - start_time)
@@ -1190,17 +1128,9 @@ def main():
     print(f"[INFO] Ran {total_episodes} episodes total.")
 
     logger.flush()
-    capture.close()
     env.close()
 
     # ── Parse contact log ──
-    if args_cli.record:
-        # A capture run films four envs with a hand-picked object for a few hundred episodes;
-        # folding that into contact_data/ would pollute the dataset with a wildly skewed
-        # per-object sample. Skip the parse handoff entirely.
-        print("[INFO] --record: skipping the contact-log parse handoff (capture run, not a "
-              "data-gathering run).")
-        return
     log_dir = str(cfg["kit_log_dir"])
     try:
         # Ask Kit which log file THIS process is writing instead of scraping the shared log

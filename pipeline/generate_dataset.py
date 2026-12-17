@@ -1278,18 +1278,27 @@ def generate_dataset(args):
     df_chk    = df_ov.drop(index="TOTAL", errors="ignore")
     robots_all = {"anymal_c", "ridgeback_franka", "h1", "jackal_basic"}
 
-    # A full sweep (no --object_name) requires EVERY robot to have >= THRESHOLD
-    # contacts before adding ANY of the object's robots, so a bulk run never
-    # produces an object with lopsided robot coverage.
+    if args.robot == "all":
+        selected_robots = sorted(robots_all)
+    else:
+        selected_robots = list(dict.fromkeys(r.strip() for r in args.robot.split(",") if r.strip()))
+        invalid_robots = [r for r in selected_robots if r not in robots_all]
+        if not selected_robots or invalid_robots:
+            raise ValueError(
+                f"Invalid --robot {args.robot!r} (unknown: {invalid_robots}). "
+                f"Must be 'all' or a (comma-separated) subset of {sorted(robots_all)}."
+            )
+
+    # When --robot all (default), a full sweep requires EVERY robot to have
+    # >= THRESHOLD contacts before adding any of the object's robots, so a bulk
+    # run never produces an object with lopsided robot coverage. When --robot
+    # specifies a subset (e.g. --robot h1 or --robot anymal_c,h1), only the
+    # requested robot(s) must satisfy >= THRESHOLD.
     #
-    # contact_loop.py's incremental probe (--object_name) loosens this to a
-    # per-robot gate: whichever robots have individually crossed THRESHOLD get
-    # added right away, instead of waiting on the slowest robot. skip_existing
-    # (always passed by the probe) keys off (object, robot) pairs already in
-    # metadata.csv, so this never re-adds a robot already generated -- the
-    # remaining robots just get picked up by later probes once their own
-    # contacts catch up.
-    robots_required = sorted(robots_all)
+    # Single-object mode (--object_name) loosens this to a per-robot gate across
+    # the requested robots: whichever requested robots have individually crossed
+    # THRESHOLD get added right away.
+    robots_required = selected_robots
     is_probe = bool(getattr(args, "object_name", None))
 
     tasks = []
@@ -1312,15 +1321,15 @@ def generate_dataset(args):
                 skipped_incomplete.append((usd, ", ".join(failing)))
                 continue
             ready_robots = robots_required
-        for robot in (ready_robots if args.robot == "all" else [args.robot]):
-            if robot not in df_chk.columns or robot not in ready_robots:
+        for robot in ready_robots:
+            if robot not in df_chk.columns:
                 continue
             tasks.append((usd, robot))
 
     if skipped_unknown:
         log(f"[INFO] Skipped {len(skipped_unknown)} USDs not in object database: {skipped_unknown[:5]}{'...' if len(skipped_unknown) > 5 else ''}")
     if skipped_incomplete:
-        gate_desc = ("no robot yet" if is_probe else "all robots")
+        gate_desc = ("any of" if is_probe else ("all of" if len(robots_required) > 1 else "robot"))
         log(f"[INFO] Skipped {len(skipped_incomplete)} USDs lacking >={THRESHOLD} "
             f"contacts for {gate_desc} {robots_required}:")
         for usd, reason in skipped_incomplete[:20]:
@@ -2168,23 +2177,11 @@ def run_parallel(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Affordance dataset generator")
     parser.add_argument("--robot",           type=str, default="all",
-                        help="Robot name or 'all'")
+                        help="Robot name (anymal_c, ridgeback_franka, h1, jackal_basic), comma-separated subset, or 'all'. Only the selected robot(s) are checked against the 50k contact threshold.")
     parser.add_argument("--object_category", type=str, default=None,
                         help="Filter to one object category")
     parser.add_argument("--object_name", type=str, default=None,
-                        help="Restrict the scan/task-list to exactly one USD "
-                             "(the contact_data_root subdirectory name, same "
-                             "string as database.get_by_name's key). Used by "
-                             "contact_loop.py to probe-generate a single object "
-                             "incrementally, right after its contacts finish "
-                             "parsing, instead of waiting for a full separate "
-                             "sweep over every object at the end. Unlike a full "
-                             "sweep (which requires 'every robot >= THRESHOLD' "
-                             "before adding any of an object's robots), a probe "
-                             "gates per-robot: whichever robots are individually "
-                             ">= THRESHOLD get added right away, and the rest "
-                             "are picked up by later probes -- so this is a "
-                             "no-op only if NO robot on the USD is ready yet.")
+                        help="Restrict generation to a single object name (matching its contact_data subdirectory and obj_lookup_table.jsonl name). Loosens the 50k gate to per-robot so any ready robot on that object is generated.")
     parser.add_argument("--output_dir",      type=str, default=None,
                         help="Dataset output directory, relative to the project "
                              "root (absolute paths also accepted). Overrides "

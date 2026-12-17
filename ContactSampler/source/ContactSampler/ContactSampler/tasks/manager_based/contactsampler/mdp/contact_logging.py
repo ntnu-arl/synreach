@@ -102,8 +102,7 @@ class ContactLogger:
         self._steps_since_reset = torch.zeros(env.num_envs, dtype=torch.long, device=env.device)
         self._last_envs_with_no_contacts_ever = torch.ones(env.num_envs, dtype=torch.bool, device=env.device)
         # {env_idx: touch_dict} of the CONTACTLOG entries written by the LAST step() call (empty
-        # after a call that logged nothing). Lets a caller look at what was just logged -- e.g.
-        # matte_capture.py puts each clip's contact displacement in its meta.json -- without
+        # after a call that logged nothing). Lets a caller inspect what was just logged without
         # re-parsing the Kit log. See logged_displacements().
         self.last_logged: dict[int, dict] = {}
 

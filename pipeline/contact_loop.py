@@ -37,15 +37,8 @@ _IMPORTANT_LINE_RE = re.compile(
     r"Reached contact threshold|CONTACTLOG_FILE_READY|Simulation App"
 )
 
-# spawn_background_generate's CPU budget: caps BLAS/OMP/FAISS/torch thread pools inside that
-# subprocess (generate_dataset.py reads GEN_CPU_THREADS before importing any of them -- see its
-# own top-of-file comment) and lowers its scheduling priority, so a probe running alongside the
-# next Isaac Sim task never starves it for CPU.
-GEN_BG_CPU_THREADS = 16
-GEN_BG_NICE        = 10
-
-# Same idea for the background parses. They used to be at most one per worker, but the parse
-# queue can now keep MAX_CONCURRENT_PARSES of them busy at once, and each runs torch on the CPU -- unbounded, that is every core several times over.
+# Background log-parse CPU budget: caps BLAS/OMP/torch thread pools and lowers scheduling priority,
+# since the parse queue can keep MAX_CONCURRENT_PARSES busy at once on the CPU alongside running sims.
 PARSE_BG_CPU_THREADS = 8
 PARSE_BG_NICE        = 10
 
@@ -57,11 +50,6 @@ LOG_READY_MARKER = "CONTACTLOG_FILE_READY "
 # mode added to parse_log.py. Every robot's play_*.py script logs through ContactSampler's mdp,
 # so one parser script covers all of them.
 PARSE_LOG_SCRIPT = str(cfg["parse_log_script"])
-
-# Lives right next to this script. Invoked with --object_name to probe-generate ONE usd's
-# dataset object as soon as its contacts finish parsing (see queue_generate_probe below),
-# instead of leaving all dataset generation for one big pass after every object is gathered.
-GENERATE_DATASET_SCRIPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "generate_dataset.py")
 
 # ── run-private log directory ───────────────────────────────────────────────
 # Every Kit log this invocation causes to be written lives under one directory named after
@@ -120,42 +108,6 @@ def spawn_background_parse(log_ready_info):
 
     return subprocess.Popen(
         cmd, env=parse_env, start_new_session=True,
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL,
-    )
-
-
-def spawn_background_generate(usd_name):
-    """Launch generate_dataset.py restricted to one USD (--object_name) as a detached, CPU-only
-    subprocess, right after that USD's contacts finish parsing.
-
-    CUDA is hidden here for the same reason as spawn_background_parse: this must never compete
-    with the next Isaac Sim run for GPU. generate_dataset.py's own "every robot >= THRESHOLD"
-    gate makes this a safe no-op if usd_name isn't fully gathered yet (e.g. some other robot on
-    it is still being sampled) -- the caller is expected to fire this speculatively, once per
-    finished parse, without checking readiness itself.
-
-    Also capped/niced (GEN_CPU_THREADS + `nice -n`) so it stays a background citizen: it's
-    running alongside the next Isaac Sim task and must not starve it for CPU either.
-    """
-    cmd = [
-        "nice", "-n", str(GEN_BG_NICE),
-        sys.executable, GENERATE_DATASET_SCRIPT,
-        "--object_name", usd_name,
-        "--robot", "all",
-        "--skip_existing",
-        # generate_dataset.py's old --no_merge_sensors flag is gone, replaced by --merge; the
-        # old name made argparse reject the command, so EVERY incremental probe exited 2
-        # without generating anything. 'urdf' merges only the sensors whose links were rigidly
-        # folded together when the URDF was pruned (affects ridgeback_franka only), so no body
-        # part the pruned kinematics can still distinguish is lost.
-        "--merge", "urdf",
-    ]
-    gen_env = os.environ.copy()
-    gen_env["CUDA_VISIBLE_DEVICES"] = ""
-    gen_env["GEN_CPU_THREADS"] = str(GEN_BG_CPU_THREADS)
-
-    return subprocess.Popen(
-        cmd, env=gen_env, start_new_session=True,
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL,
     )
 
@@ -370,25 +322,25 @@ from usd_mesh import usd_to_open3d
 
 # 1. Setup CLI
 parser = argparse.ArgumentParser(description="Batch process multiple objects through Isaac Lab play script.")
-parser.add_argument("--contacts_to_generate", type=int, default=100000, help="Number of contact points to generate for each object.")
+parser.add_argument("--contacts_to_generate", type=int, default=100000, help="Number of ADDITIONAL contact points to generate per (object, robot) pair on top of any contacts already on disk (ignored if --up_to_contacts or --match_gather_mode is set).")
 parser.add_argument("--headless", action="store_true", help="Run without UI.")
 parser.add_argument("--num_envs", type=int, default=64, help="Number of environments per run.")
 parser.add_argument("--task", type=str, default="Isaac-AnymalC-ContactSampler-Play-v0", help="Task name.")
 parser.add_argument("--object_class", type=str, default="all", help="Object class to process.")
 parser.add_argument("--usd_filepath", type=str, default=None, help="(Optional) Path to a single USD file to process instead of the dataset filtering.")
 parser.add_argument("--dataset", type=str, default=None, help="Dataset name to filter objects.")
-parser.add_argument("--robot_name", type=str, default="all", help="Robot name (Anymal_C, ridgeback_franka, h1, jackal_basic, or 'all').")
-parser.add_argument("--check_loader", action="store_true", help="Run the data loader check instead of the full loop.")
+parser.add_argument("--robot_name", type=str, default="all", help="Robot name (anymal_c, ridgeback_franka, h1, jackal_basic, comma-separated subset, or 'all').")
+parser.add_argument("--check_loader", action="store_true", help="Print the per-pair overview and total remaining simulation runs, then exit without launching any simulations.")
 parser.add_argument("--summary_csv", type=str, default=None, metavar="PATH", help="Also write the per-pair summary (one row per object/robot pair: existing, target, needed, status) to this CSV, so the full picture can be sliced outside the console listing -- which is truncated for big sweeps. Written whether or not --check_loader is passed.")
-parser.add_argument("--up_to_contacts", type=int, default=None, help="Limit per robot-object pair.")
+parser.add_argument("--up_to_contacts", type=int, default=None, help="Target TOTAL contact count per (object, robot) pair: gathers max(0, N - existing) contacts and skips pairs already at or above N (overrides --contacts_to_generate).")
 parser.add_argument("--locomotion", action="store_true", help="For anymal_c and h1 only, drive the robot with its pre-trained LOCOMOTION policy (scripts/locomotion/play_*.py): the robot spawns facing the object a short walk away -- the random_joint_vel spawn envelope pushed out by --extra_spawn_distance (1m by default, see those scripts) -- and walks into it. Contacts land in their own 'locomotion' gather_mode pool, so --up_to_contacts/--match_gather_mode cap that pool alone. Without it the robots are driven by their scripts/random_joint_vel/play_*.py variant (independent/random-velocity actuation, 'random_joint_vel' gather_mode pool). Other robots have no locomotion script and are skipped.")
 parser.add_argument("--match_gather_mode", type=str, default=None, metavar="MODE", help="Instead of a fixed --contacts_to_generate/--up_to_contacts target, give each object/robot pair a target equal to how many contacts it ALREADY has in MODE (e.g. --match_gather_mode random_joint_vel while running --locomotion, to gather an equal-sized locomotion pool per object). Pairs with no contacts in MODE get no target and are skipped, so this also restricts the run to whatever is already present under contact_data_root. Rounded by --match_round.")
 parser.add_argument("--match_round", type=int, default=1000, help="Rounding (contacts) applied to --match_gather_mode's matched target, so a pool of e.g. 50,214 asks for a round 50,000 back. 0 disables rounding.")
-parser.add_argument("--num_workers", type=int, default=1, help="Run this many simulation runs CONCURRENTLY, one worker per GPU by default (see --gpus). Each worker pulls the next task off the shared queue, gets its own CUDA_VISIBLE_DEVICES and its own private Kit log file, so two runs can no longer steal each other's contact logs. With >1 worker the console shows sampled, worker-prefixed output; each run's full output is tee'd to a file under the worker's log dir (path printed when the task starts). Background parsing and dataset-generation probes stay in this one parent process, so metadata.csv/stats.csv are still written serially.")
+parser.add_argument("--num_workers", type=int, default=1, help="Run this many simulation runs CONCURRENTLY, one worker per GPU by default (see --gpus). Each worker pulls the next task off the shared queue, gets its own CUDA_VISIBLE_DEVICES and its own private Kit log file, so two runs can no longer steal each other's contact logs. With >1 worker the console shows sampled, worker-prefixed output; each run's full output is tee'd to a file under the worker's log dir (path printed when the task starts). Background log parsing is coordinated by this parent process.")
 parser.add_argument("--gpus", type=str, default=None, metavar="IDS", help="Comma-separated GPU indices for workers to use, e.g. --gpus 0,1 (default: every GPU nvidia-smi reports, or whatever CUDA_VISIBLE_DEVICES already restricts this process to). Worker w runs on gpus[w %% len(gpus)], so --num_workers larger than the GPU count deliberately shares GPUs -- watch VRAM.")
 parser.add_argument("--keep_logs", action="store_true", help="Keep everything this run writes under the Kit log directory: the per-run console tees and every Kit log, including ones whose contacts were parsed successfully or that hold no contacts at all. Off by default -- the run cleans up after itself (see cleanup_run_logs). Note that a Kit log still holding UNPARSED contacts is never deleted either way.")
 parser.add_argument("--inactivity_timeout", type=int, default=INACTIVITY_TIMEOUT, help="Seconds of silence after which a simulation run is killed. A silent run that is still burning CPU is NOT killed at that point -- it gets another window, up to MAX_SILENT_WINDOWS of them (see CPU_PROGRESS_MIN_S) -- so this only ends runs that are both quiet and idle. Raise it if you see runs die during the silent stretch after 'Starting the simulation'.")
-parser.add_argument("--min_free_ram_gb", type=float, default=10.0, help="Hold background jobs (log parses and dataset-generation probes) whenever less than this much RAM is available and a simulation is running. A parse reads a several-hundred-MB log and a generate probe is several GB of torch, while one Isaac Sim run at --num_envs 16000 is ~25GB: unthrottled they push the box into swap, the simulation stops making progress, and it dies to the inactivity timeout or the OOM killer. Held jobs simply stay queued -- nothing is lost -- and run once memory frees up or the last simulation finishes. 0 disables the gate.")
+parser.add_argument("--min_free_ram_gb", type=float, default=10.0, help="Hold background log-parse jobs whenever less than this much RAM is available and a simulation is running. A parse reads a several-hundred-MB log through torch, while one Isaac Sim run at --num_envs 16000 is ~25GB: unthrottled they push the box into swap, the simulation stops making progress, and it dies to the inactivity timeout or the OOM killer. Held jobs simply stay queued -- nothing is lost -- and run once memory frees up or the last simulation finishes. 0 disables the gate.")
 args_cli = parser.parse_args()
 # run_with_inactivity_timeout reads this global at call time, so the flag simply replaces it.
 INACTIVITY_TIMEOUT = args_cli.inactivity_timeout
@@ -403,15 +355,19 @@ _VALID_ROBOTS = ("anymal_c", "ridgeback_franka", "h1", "jackal_basic")
 # Robots with a scripts/locomotion/play_*.py (pre-trained locomotion policy) variant.
 _LOCOMOTION_ROBOTS = ("anymal_c", "h1")
 
-if args_cli.locomotion and args_cli.robot_name != "all" and args_cli.robot_name not in _LOCOMOTION_ROBOTS:
-    parser.error(f"--locomotion is only implemented for {_LOCOMOTION_ROBOTS!r}; "
-                 f"--robot_name {args_cli.robot_name!r} has no locomotion script.")
-
-if args_cli.robot_name != "all" and args_cli.robot_name not in _VALID_ROBOTS:
-    parser.error(
-        f"--robot_name {args_cli.robot_name!r} is invalid or wrong case. "
-        f"Must be exactly 'all' or one of {_VALID_ROBOTS!r} (case-sensitive, lowercase)."
-    )
+if args_cli.robot_name != "all":
+    _req_robots = [r.strip() for r in args_cli.robot_name.split(",") if r.strip()]
+    _bad_robots = [r for r in _req_robots if r not in _VALID_ROBOTS]
+    if not _req_robots or _bad_robots:
+        parser.error(
+            f"--robot_name {args_cli.robot_name!r} is invalid or wrong case. "
+            f"Must be 'all' or a (comma-separated) subset of {_VALID_ROBOTS!r} (case-sensitive, lowercase)."
+        )
+    if args_cli.locomotion:
+        _bad_loco = [r for r in _req_robots if r not in _LOCOMOTION_ROBOTS]
+        if _bad_loco:
+            parser.error(f"--locomotion is only implemented for {_LOCOMOTION_ROBOTS!r}; "
+                         f"{_bad_loco!r} has no locomotion script.")
 
 # Robots with more than one gathering script, i.e. whose gather_mode pool is tracked. Every other robot only has a single script, so
 # its metadata.csv rows are counted/limited as one pool regardless of this flag.
@@ -514,15 +470,15 @@ if args_cli.dataset:
     candidate_list = [obj for obj in candidate_list if obj.get("source", "").lower() == args_cli.dataset.lower()]
 
 # Define robots to iterate
-if args_cli.robot_name.lower() == "all":
+if args_cli.robot_name == "all":
     # NOTE: these names double as the per-robot folder under contact_data_root, so each must
     # match what parse_log.py derives -- os.path.splitext(basename(robot_USD_path))[0]. That is
     # why the Jackal is "jackal_basic" (from Collected_jackal_basic/jackal_basic.usd) and not a
     # prettier "Jackal": get it wrong and find_contact_count_for_robot() reads an empty folder,
     # so --up_to_contacts sees existing=0 and re-gathers from scratch every time.
-    robots_to_process = ["anymal_c", "h1", "ridgeback_franka", "jackal_basic"] # , "jackal_basic"]  # jackal_basic is disabled for now because it has no IK phase and is not very useful for contact sampling
+    robots_to_process = ["anymal_c", "h1", "ridgeback_franka", "jackal_basic"]
 else:
-    robots_to_process = [args_cli.robot_name]
+    robots_to_process = list(dict.fromkeys(r.strip() for r in args_cli.robot_name.split(",") if r.strip()))
 
 if args_cli.locomotion:
     # Only anymal_c/h1 have a scripts/locomotion/play_*.py; drop the rest rather than falling
@@ -689,8 +645,7 @@ if not active_tasks:
 # Tasks are executed by --num_workers worker threads pulling from one shared queue (a single
 # worker reproduces the old strictly-sequential behaviour, including verbatim console output).
 # Each worker owns a GPU and a private Kit log directory; everything that touches shared state
-# on disk -- background parses, dataset-generation probes -- is still coordinated here in the
-# parent, under state_lock, exactly as before.
+# on disk -- background log parses -- is coordinated here in the parent, under state_lock.
 # ── background log parsing ──────────────────────────────────────────────────
 # Parses are queued rather than spawned on the spot, so at most MAX_CONCURRENT_PARSES
 # multi-hundred-MB parses run at once.
@@ -706,28 +661,7 @@ kept_logs = []
 # the rest (successful and interrupted runs).
 console_logs = []
 
-# ── incremental dataset generation ──────────────────────────────────────────
-# Every time a background parse finishes successfully, queue_generate_probe()
-# asks generate_dataset.py to try that usd -- a fast no-op until its LAST
-# robot crosses THRESHOLD, at which point it actually generates the .pt/CSV
-# rows for that object. This spreads dataset generation out over the whole
-# contact-gathering campaign instead of leaving it as one compounding pass
-# (previously ~2hrs) after every object is done.
-#
-# Probes are run through ONE serialized background slot -- never more than one
-# generate_dataset.py subprocess at a time. generate_dataset.py reads
-# metadata.csv once at start and rewrites them whole on every save,
-# so two instances running concurrently against the canonical (non-sharded)
-# CSVs would silently clobber each other's rows. Serializing avoids that race
-# outright; running CPU-only (CUDA hidden in spawn_background_generate) avoids
-# GPU contention with whichever Isaac Sim task is running next. This stays true
-# with --num_workers > 1: only the SIMULATION runs are parallel, the probe slot
-# is still one at a time, driven by the parent thread.
-generate_queue   = deque()  # usd names waiting to be (re)probed
-generate_queued  = set()    # usd names currently queued OR running (dedup)
-current_generate = None     # (Popen, usd_name) for the in-flight probe, or None
-
-# Guards pending_parses / generate_queue / generate_queued / current_generate, which worker
+# Guards pending_parses / parse_queue / kept_logs / console_logs, which worker
 # threads append to and the parent thread drains.
 state_lock = threading.Lock()
 
@@ -755,13 +689,13 @@ def _mem_available_gb():
 
 
 def background_jobs_allowed():
-    """False while memory is too tight to start another background job.
+    """False while memory is too tight to start another background log parse.
 
-    A log parse (a several-hundred-MB log through torch) and a generate probe (several GB) are
-    both patient -- a held job stays queued and loses nothing. An Isaac Sim run is not: at
-    --num_envs 16000 it is ~25GB, and once the box starts swapping it stops producing output
-    and dies to INACTIVITY_TIMEOUT or to the OOM killer, throwing away however far it had got.
-    So when the two compete for the last few GB, the simulation wins.
+    A log parse (a several-hundred-MB log through torch) is patient -- a held job stays queued
+    and loses nothing. An Isaac Sim run is not: at --num_envs 16000 it is ~25GB, and once the
+    box starts swapping it stops producing output and dies to INACTIVITY_TIMEOUT or to the OOM
+    killer, throwing away however far it had got. So when the two compete for the last few GB,
+    the simulation wins.
 
     Only enforced while a simulation is actually running, which also keeps drain_background_jobs
     from waiting on memory that nothing is going to free. Caller holds state_lock.
@@ -779,35 +713,6 @@ def background_jobs_allowed():
                   f"GiB) with {active_sims} simulation(s) running — holding background jobs.",
                   flush=True)
     return False
-
-
-def queue_generate_probe(usd_name):
-    """Ask for usd_name's dataset object to be (re)probed once the serialized
-    slot is free. Deduped -- a usd already queued/running is not re-added.
-    Caller must hold state_lock."""
-    if usd_name in generate_queued:
-        return
-    generate_queued.add(usd_name)
-    generate_queue.append(usd_name)
-
-
-def pump_generate_queue():
-    """Non-blocking: reap the in-flight probe if it finished, then start the
-    next queued usd if the slot is now free. Call this often -- it's the only
-    place queued probes actually get to run."""
-    global current_generate
-    with state_lock:
-        if current_generate is not None:
-            proc, usd_name = current_generate
-            if proc.poll() is not None:
-                status = "OK" if proc.returncode == 0 else f"FAILED (exit {proc.returncode})"
-                with print_lock:
-                    print(f"  [generate {status}] {usd_name}", flush=True)
-                generate_queued.discard(usd_name)
-                current_generate = None
-        if current_generate is None and generate_queue and background_jobs_allowed():
-            usd_name = generate_queue.popleft()
-            current_generate = (spawn_background_generate(usd_name), usd_name)
 
 
 def queue_parse(log_ready_info, usd_name, robot):
@@ -849,8 +754,8 @@ def resolve_failed_parse_log(log_file, label):
 
 
 def reap_finished_parses():
-    """Non-blocking: pop any background parse that has finished, print its status, queue a
-    generate probe for its usd on success, and start whatever the freed slot allows."""
+    """Non-blocking: pop any background parse that has finished, print its status, and start
+    whatever the freed slot allows."""
     with state_lock:
         # One poll() per entry: splitting the list with two comprehensions would drop any parse
         # that happens to finish between them.
@@ -858,9 +763,6 @@ def reap_finished_parses():
         for entry in pending_parses:
             (finished if entry[0].poll() is not None else still_running).append(entry)
         pending_parses[:] = still_running
-        for proc, usd_name, _robot, _log_file in finished:
-            if proc.returncode == 0 and usd_name:
-                queue_generate_probe(usd_name)
         pump_parse_queue()
 
     # Outside the lock: deciding a failed log's fate rescans it, which can take seconds on a
@@ -1077,7 +979,7 @@ def worker(wid, gpu_id, log_dir):
                 print(f"Console output: {tee_path}")
             print("#" * 80 + "\n", flush=True)
 
-        # Counted for background_jobs_allowed(): while this is up, parses and generate probes
+        # Counted for background_jobs_allowed(): while this is up, background parses
         # give way to the simulation rather than swapping it out from under itself.
         with state_lock:
             active_sims += 1
@@ -1149,26 +1051,23 @@ for t in workers:
 
 
 def drain_background_jobs():
-    """Block until every queued/running background parse and generate probe is finished."""
+    """Block until every queued/running background parse is finished."""
     last_report = 0.0
     while True:
         reap_finished_parses()
-        pump_generate_queue()
         with state_lock:
             n_parse = len(pending_parses) + len(parse_queue)
-            n_gen = len(generate_queue) + (1 if current_generate else 0)
-        if not n_parse and not n_gen:
+        if not n_parse:
             return
         now = time.monotonic()
         if now - last_report > 30.0:
             last_report = now
-            print(f"[INFO] Waiting on {n_parse} log-parse job(s) and {n_gen} "
-                  f"dataset-generation probe(s)...", flush=True)
+            print(f"[INFO] Waiting on {n_parse} log-parse job(s)...", flush=True)
         time.sleep(2.0)
 
 
-# Parent thread: drive the parse queue and the (serialized) generate-probe slot while the
-# workers run their simulations, and stay responsive to Ctrl+C.
+# Parent thread: drive the parse queue while the workers run their simulations,
+# and stay responsive to Ctrl+C.
 #
 # Shutdown is interruptible at every step but always ends in cleanup_run_logs(): a second Ctrl+C
 # gives up on whatever is still running rather than on tidying the log directory. Parses already
@@ -1177,7 +1076,6 @@ def drain_background_jobs():
 try:
     while any(t.is_alive() for t in workers):
         reap_finished_parses()
-        pump_generate_queue()
         time.sleep(2.0)
 except KeyboardInterrupt:
     print("\n[STOP] Batch process interrupted by user — stopping workers "

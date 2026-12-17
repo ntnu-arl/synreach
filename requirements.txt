@@ -1,4 +1,4 @@
-# Isaac Sim 4.5 + Isaac Lab are installed separately (see README). Python deps used by the pipeline:
+# Extra Python deps to install inside the Isaac Lab Python environment (see README):
 numpy
 scipy
 pandas
@@ -10,5 +10,8 @@ opencv-python
 matplotlib
 pyvista
 torch_cluster
-# cuRobo (https://github.com/NVlabs/curobo) is installed from source, then:
+questionary
+# cuRobo (https://github.com/NVlabs/curobo) is installed from source into the same env, then:
 #   python scripts/install_curobo_content.py
+# External binary (required only when preparing new multi-mesh USD assets via objects/prep_usd.py --collision):
+#   blender (https://www.blender.org, must be on PATH or passed via --blender-bin)

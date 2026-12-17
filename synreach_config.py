@@ -63,7 +63,6 @@ def get_config():
         "contact_data_root": rel("contact_data_subdir"),
         "dataset_dir": rel("dataset_dir"),
         "dataset_dir_merged": rel("dataset_dir_merged"),
-        "render_output_dir": rel("render_output_subdir"),
         "robots_root": robots,
         "contact_sampler_root": contact_sampler,
         "play_scripts_root": contact_sampler / "scripts",

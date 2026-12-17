@@ -61,13 +61,6 @@ from tqdm import tqdm
 import sys
 from datetime import datetime
 
-# Locate project root (dir containing project_config.json) so load_config is importable.
-_here = Path(__file__).resolve()
-_project_root = next((p for p in _here.parents if (p / "project_config.json").exists()), None)
-if _project_root is not None:
-    sys.path.insert(0, str(_project_root / "utils"))
-from load_config import cfg
-
 DISPLACEMENT_THRESHOLD_M = 0.6  # 10 cm
 _BATCH_SIZE = 8192  # contacts per GPU batch in parse_contact_log
 
