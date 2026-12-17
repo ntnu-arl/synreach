@@ -63,9 +63,9 @@
              (For double-blind review, replace with Anonymous Authors)
              ============================================================== -->
         <div class="authors">
-          <span class="author-item"><a href="#">Chiel de Dood</a></span>
-          <span class="author-item"><a href="#">Albert Gassol Puigjaner</a></span>
-          <span class="author-item"><a href="#">Kostas Alexis</a></span>
+          <span class="author-item">Chiel de Dood</span>
+          <span class="author-item">Albert Gassol Puigjaner</span>
+          <span class="author-item">Kostas Alexis</span>
         </div>
         <p class="affiliations">
           Autonomous Robots Lab, Norwegian University of Science and Technology (NTNU), Trondheim, Norway
@@ -76,7 +76,7 @@
              ============================================================== -->
         <div class="action-buttons">
           <!-- TODO: Replace "#" with your Paper PDF / arXiv link -->
-          <a href="#" class="action-btn btn-primary" target="_blank" rel="noopener">
+          <a href="https://arxiv.org/abs/2612.24500v1" class="action-btn btn-primary" target="_blank" rel="noopener">
             <!-- PDF Document Icon -->
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -98,7 +98,7 @@
           </a>
 
           <!-- TODO: Keep "#video" to scroll to the embedded player below, or replace with external YouTube URL -->
-          <a href="#video" class="action-btn">
+          <a href="https://www.youtube.com/watch?v=exY-m6vOHaM" class="action-btn" target="_blank" rel="noopener">
             <!-- Video / Play Icon -->
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="10"></circle>
@@ -212,58 +212,13 @@
         </div>
 
         <div class="video-frame">
-          <!-- ============================================================
-               OPTION A (Local MP4): Place your video at webpage/assets/video.mp4
-               The placeholder overlay automatically hides once video.mp4 loads.
-               ============================================================ -->
-          <video
-            id="project-video"
-            playsinline
-            preload="auto"
-          >
-            <!-- TODO: Place video.mp4 in webpage/assets/ or update src below -->
-            <source src="assets/video.mp4#t=0.001" type="video/mp4" />
-          </video>
-
-          <button
-            type="button"
-            class="video-play-btn"
-            id="video-play-btn"
-            aria-label="Play project video"
-          >
-            <span class="video-play-circle" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="8 5 19 12 8 19 8 5"></polygon>
-              </svg>
-            </span>
-          </button>
-
-          <!-- ============================================================
-               OPTION B (YouTube / Vimeo Embed): Uncomment the iframe below,
-               paste your embed URL, and remove the <video> + placeholder blocks.
-               ============================================================ -->
-          <!--
           <iframe
-            src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
-            title="SynREACH Supplementary Video"
+            src="https://www.youtube.com/embed/exY-m6vOHaM"
+            title="SynREACH Project Video"
+            referrerpolicy="strict-origin-when-cross-origin"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen
           ></iframe>
-          -->
-
-          <div class="video-placeholder" id="video-placeholder">
-            <div class="video-placeholder-overlay">
-              <div class="play-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <polygon points="8 5 19 12 8 19 8 5"></polygon>
-                </svg>
-              </div>
-              <h3>Supplementary Video Placeholder</h3>
-              <p>
-                Drop your video file at <code>webpage/assets/video.mp4</code> to play automatically, or uncomment the YouTube <code>&lt;iframe&gt;</code> embed in <code>index.html</code>.
-              </p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -537,11 +492,16 @@
             </svg>
             <span id="copy-bibtex-label">Copy</span>
           </button>
-          <!-- <pre id="bibtex-code">@misc{dedood2026synreach,
-  title     = {{SynREACH}: A Synthetic Dataset and Benchmark for Embodiment-Conditioned Motion-Inducing Contactability},
-  author    = {de Dood, Chiel and Gassol Puigjaner, Albert and Alexis, Kostas},
-  year      = {2026}
-}</pre> -->
+          <pre id="bibtex-code">@misc{dedood2026synreachsyntheticdatasetbenchmark,
+      title={SynREACH: A Synthetic Dataset and Benchmark for Embodiment-Conditioned Motion-Inducing Contactability}, 
+      author={Chiel de Dood and Albert Gassol Puigjaner and Kostas Alexis},
+      year={2026},
+      eprint={2612.24500},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2612.24500}, 
+}
+</pre>
         </div>
       </div>
     </section>
@@ -587,48 +547,11 @@
   </div>
 
   <!-- ====================================================================
-       Lightweight Page Interactivity (Video check, Copy BibTeX, Lightbox)
+       Lightweight Page Interactivity (Copy BibTeX, Lightbox)
        ==================================================================== -->
   <script>
     (function () {
-      // 1. Video placeholder handling: automatically reveal the HTML5 player
-      //    as soon as assets/video.mp4 is present and loadable.
-      var videoEl = document.getElementById('project-video');
-      var placeholderEl = document.getElementById('video-placeholder');
-      var playBtnEl = document.getElementById('video-play-btn');
-      if (videoEl && placeholderEl) {
-        var revealVideo = function () {
-          if (videoEl.readyState >= 1 && videoEl.videoWidth > 0) {
-            placeholderEl.style.display = 'none';
-            if (videoEl.parentElement) {
-              videoEl.parentElement.classList.add('has-video');
-            }
-          }
-        };
-        videoEl.addEventListener('loadedmetadata', revealVideo);
-        videoEl.addEventListener('canplay', revealVideo);
-        revealVideo();
-
-        var startVideo = function () {
-          if (videoEl.parentElement) {
-            videoEl.parentElement.classList.add('is-started');
-          }
-          videoEl.controls = true;
-          videoEl.play();
-        };
-
-        if (playBtnEl) {
-          playBtnEl.addEventListener('click', startVideo);
-        }
-        videoEl.addEventListener('play', function () {
-          if (videoEl.parentElement) {
-            videoEl.parentElement.classList.add('is-started');
-          }
-          videoEl.controls = true;
-        });
-      }
-
-      // 2. Copy BibTeX button
+      // 1. Copy BibTeX button
       var copyBtn = document.getElementById('copy-bibtex-btn');
       var copyLabel = document.getElementById('copy-bibtex-label');
       var bibtexCode = document.getElementById('bibtex-code');

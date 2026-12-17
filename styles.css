@@ -475,7 +475,6 @@ a:hover {
 .video-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
   border-radius: 0;
   overflow: hidden;
   padding: 10px;
@@ -488,24 +487,16 @@ a:hover {
     0 6px 16px -4px rgba(15, 23, 42, 0.16);
 }
 
-.video-frame.has-video {
-  aspect-ratio: auto;
-}
-
-.video-frame video,
-.video-frame iframe {
+.video-frame iframe,
+.video-frame video {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
   display: block;
   border: 0;
   border-radius: 0;
-  object-fit: contain;
   background: #0f172a;
   box-shadow: 0 0 0 1px rgba(2, 6, 23, 0.55);
-}
-
-.video-frame.has-video video {
-  height: auto;
 }
 
 .video-play-btn {
